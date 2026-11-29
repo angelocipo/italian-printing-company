@@ -673,3 +673,7 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-11-29d — Roll-up page card
 - site/vip-studio-rollup.html: Roll-up card re-ordered: title "Rollup-€70 each", then quantity (− 1 +), then the product description at full width; photos and videos removed from the card; "Fast Track" heading removed; "Total" line below Shipping / Pick up (updates with quantity and shipping or pick up); Google Maps link wraps inside the Pick up box
+
+## export-2026-11-29e — Security fix #9 (invoice endpoint replay)
+- api/send-invoice.js: max 5 invoice submissions per paid Stripe session (counter stored in the session metadata "invoice_sends"), stable Resend idempotency key (session + hash of the invoice data) so identical replays are not re-sent, plus a best-effort 20 requests/minute brake
+- Needs the Stripe secret key to be allowed to write Checkout Sessions; if not, the cap is skipped (logged) but duplicate suppression still works
