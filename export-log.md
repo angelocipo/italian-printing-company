@@ -655,6 +655,11 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/vip-studio-test.html: Nexi button submits the form; on return it shows verified/not confirmed
 - Vercel env vars needed: NEXI_ALIAS, NEXI_MAC_KEY (+ NEXI_TEST=1 for tests)
 
-## export-2026-11-28a — Internal links to custom-print-service-italy.html
-- index.html, where-to-print-in-rome.html, rome.html, milan.html: one in-text link with anchor "custom print service in Italy" pointing to custom-print-service-italy.html (rome.html FAQ schema text updated to match)
-- custom-print-service-italy.html: meta description now starts with "Custom print service in Italy…"
+## export-2026-11-29a — Examples page, menu links, business cards edits, motives
+- NEW site/examples.html (gallery of all photos/videos used so far, grouped by product)
+- "Examples" link added to the top bar (left of "Reviews") and to the footer links on all pages that have them; top-bar "Real Reviews" renamed "Reviews"
+- site/index.html: city cards titled "We print in Rome...", "...and Milan...", "...Florence too...", "...and Bologna!"
+- site/business-cards-printing-italy.html: new headline/subline/"Order here" text + link to the VIP page, Size/Paper/Finishes/Quantities cards, FAQ answers, "Good to know" removed, heading "Your Italian printing partner for all your needs"
+- "Tell us what you need. We reply ..." in the quote section on 14 pages
+- site/vip-studio-business-cards.html: Motives selector 1-10 (1st motive full price, each further motive 90%)
+- api/create-checkout-session.js: same motives pricing server-side (upload together with the VIP page)
