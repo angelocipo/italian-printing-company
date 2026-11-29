@@ -377,4 +377,5 @@ module.exports = async (req, res) => {
 
 module.exports.PAPERS = PAPERS;
 module.exports.RANA = RANA;
+module.exports.PAPERS = PAPERS; // usato da scripts/check-prices.js
 module.exports.DEADLINE = DEADLINE;
