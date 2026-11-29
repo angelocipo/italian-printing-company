@@ -8,8 +8,8 @@ const FROM = process.env.MAIL_FROM || "Italian Printing Company <order@italianpr
 const SHOP = "info@italianprintingcompany.com";
 const stripe = (path) => fetch("https://api.stripe.com/v1/" + path, { headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` } }).then(r => r.json());
 const MAX_PER_SESSION = 5; // legitimate corrections allowed per paid session
-const MAX_PER_MINUTE = 20; // best-effort global brake per server instance
-let hits = [];
+const MAX_PER_MINUTE_PER_IP = 10; // best-effort brake per caller (never shared between callers)
+const hits = new Map();
 const stripePost = (path, params) => fetch("https://api.stripe.com/v1/" + path, { method: "POST", headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(params).toString() }).then(r => r.json());
 const clean = (x, n) => { const s = String(x == null ? "" : x).trim().slice(0, n || 300); return /^[—–-]+$/.test(s) ? "" : s; };
 
@@ -22,9 +22,10 @@ module.exports = async (req, res) => {
   const body = req.body || {};
   const sid = String(body.session_id || "");
   if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) return res.status(400).json({ error: "Missing payment session" });
-  const now = Date.now(); hits = hits.filter(t => now - t < 60000);
-  if (hits.length >= MAX_PER_MINUTE) return res.status(429).json({ error: "Too many requests, try again shortly" });
-  hits.push(now);
+  const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "?").split(",")[0].trim();
+  const now = Date.now();
+  if (hits.size > 5000) { for (const [k, v] of hits) if (now - v.t > 60000) hits.delete(k); }
+  const h = hits.get(ip); if (!h || now - h.t > 60000) hits.set(ip, { t: now, n: 1 }); else if (++h.n > MAX_PER_MINUTE_PER_IP) return res.status(429).json({ error: "Too many requests, try again shortly" });
   try {
     const s = await stripe("checkout/sessions/" + sid);
     if (s.error || s.payment_status !== "paid") return res.status(402).json({ error: "Payment not found or not completed" });
