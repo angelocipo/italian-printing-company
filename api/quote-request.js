@@ -3,6 +3,7 @@
 // with Reply-To set to the customer. If Resend fails, the request is forwarded to FormSubmit so no lead is lost.
 // Requires env var RESEND_API_KEY (already used by api/send-confirmation.js). Optional: MAIL_FROM.
 const SITE = "https://www.italianprintingcompany.com";
+const G = require("../lib/mail-guard");
 const FROM = process.env.MAIL_FROM || "Italian Printing Company <order@italianprintingcompany.com>";
 const TO = "info@italianprintingcompany.com";
 const FORMSUBMIT = "https://formsubmit.co/b942cfb9cc981f7a65b4d267ce82b00f";
@@ -59,6 +60,8 @@ module.exports = async (req, res) => {
   let b = req.body || {};
   if (typeof b === "string") b = Object.fromEntries(new URLSearchParams(b));
   if (clip(b._honey)) return done(req, res, 200, true); // spam bot filled the hidden field
+  // Max 5 richieste ogni 10 minuti per IP: oltre, la richiesta viene scartata (registrata nei log).
+  if (!G.allow("ip:" + G.clientIp(req), 5, 10 * 60 * 1000)) { console.log("Rate limited quote from", G.clientIp(req)); return done(req, res, 429, false); }
   // Spam filter: requests that look automated are dropped silently (the bot still sees "sent"),
   // and logged in full in the Vercel runtime logs so a false positive can be recovered.
   const why = spamReason(b);
@@ -79,7 +82,9 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": "quote-" + ref },
+      // Chiave separata per i moduli (se configurata) e chiave di idempotenza legata al contenuto:
+    // la stessa richiesta inviata più volte produce una sola email.
+    headers: { Authorization: `Bearer ${G.formsKey()}`, "Content-Type": "application/json", "Idempotency-Key": "quote-" + G.digest([email.toLowerCase(), fields]) },
       body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject, html: html(d) })
     });
     if (r.ok) return done(req, res, 200, true);

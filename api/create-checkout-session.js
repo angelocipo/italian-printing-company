@@ -296,7 +296,15 @@ module.exports = async (req, res) => {
     PRODUCTS = [{ name: qn + " flyers — A4, " + w + "gsm glossy paper, double sided full color, " + SN[sp], amount: A4F[w][sp][qi], quantity: 1 }];
     label = qn + " A4 flyers, " + w + "gsm glossy, " + SN[sp].split(",")[0];
   } else {
-    const paper = PAPERS[body.paper] || (/^ms[0-9]$/.test(body.paper) ? PAPERS.am8 : PAPERS["170"]);
+    // Prodotto sconosciuto = errore visibile, MAI il prezzo di test da € 0,50.
+    // (Prima ogni pagina nuova non registrata qui veniva incassata a 50 centesimi.)
+    const key = String(body.paper || "");
+    const has = (k) => Object.prototype.hasOwnProperty.call(PAPERS, k);
+    const paper = has(key) ? PAPERS[key] : (/^ms[0-9]$/.test(key) ? PAPERS.am8 : null);
+    if (!paper) {
+      console.error("Unknown product key in checkout:", key.slice(0, 40), "page:", String(body.page || "").slice(0, 80));
+      return res.status(400).json({ error: "This product is not available for online payment. Please contact us to complete your order." });
+    }
     if (paper.closes && Date.now() >= paper.closes) return res.status(410).json({ error: "This offer has ended. Contact us for a new quote." });
     const amount = Date.now() < (paper.deadline || DEADLINE) ? paper.before : paper.after;
     if (amount == null) return res.status(410).json({ error: paper.label + " is no longer available at this price." });

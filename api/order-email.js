@@ -4,6 +4,7 @@
 // (2) the customer's auto-reply. If anything fails the page falls back to FormSubmit, so no lead is lost.
 // Requires env var RESEND_API_KEY (already used by the other functions). Optional: MAIL_FROM.
 const SITE = "https://www.italianprintingcompany.com";
+const G = require("../lib/mail-guard");
 const FROM = process.env.MAIL_FROM || "Italian Printing Company <order@italianprintingcompany.com>";
 const SHOP = "info@italianprintingcompany.com";
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\n/g, "<br>");
@@ -61,21 +62,21 @@ function shopHtml(o, map, ref, kind) {
   });
 }
 
+// Risposta automatica al cliente: SOLO testo fisso del negozio. Nessun testo scritto nel browser
+// (né "autoresponse" né i campi dell'ordine) finisce in un'email inviata a un indirizzo scelto da chi
+// compila il modulo: altrimenti chiunque potrebbe usare il nostro mittente per spam o phishing.
+// Il riepilogo completo con prezzi arriva al cliente dopo il pagamento (send-confirmation.js, dati Stripe).
 function customerHtml(o, map, ref, kind) {
-  const text = String(o.autoresponse || "");
-  const paras = text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-  const greet = paras[0] || (kind === "quote" ? "Thank you for your quote request." : "Thank you for your order.");
-  const ti = paras.findIndex(p => /^Total:/m.test(p));
-  const after = ti >= 0 ? paras.slice(ti + 1) : [];
-  let out = "";
-  const rows = [];
-  ["Order", "Expected delivery", "Production"].forEach(k => { if (map[k] && String(map[k]).trim() !== "—") rows.push([k === "Order" ? (kind === "quote" ? "Quote" : "Order") : k, value(k, map[k])]); });
-  const tot = map["Grand total"] || map.Total;
-  if (tot) rows.push(["Total", `<strong>${esc(tot)}</strong> <span style="color:#6e6e73;">VAT included</span>`]);
-  if (rows.length) out += box(kind === "quote" ? "YOUR QUOTE REQUEST" : "YOUR ORDER", table(rows.map((r, i) => row(r[0], r[1], i === rows.length - 1)).join("")), 1);
-  const note = (after.length ? after : (ti < 0 ? paras.slice(1) : [])).filter(p => !/^Italian Printing Company by/.test(p));
-  if (note.length) out += `<tr><td style="padding:24px 32px 0;">${note.map(p => `<p style="margin:0 0 12px; font-size:15px; line-height:1.55; color:#1d1d1f;">${esc(p)}</p>`).join("")}</td></tr>`;
-  return shell("ITALIAN PRINTING COMPANY · VIP STUDIO", kind === "quote" ? "Quote request received" : "Order received", ref, out, { lead: esc(greet) });
+  const name = String(map.Name || "").replace(/[^\p{L}\p{M} '\-]/gu, "").trim().slice(0, 40);
+  const isQuote = kind === "quote";
+  const lead = esc(name ? "Hello " + name + "," : "Hello,");
+  const paras = isQuote
+    ? ["Thank you for your quote request. We have received it and will reply with a quote by email, usually within one working day.",
+       "Please quote the reference above in any message about this request."]
+    : ["Thank you for your order. We have received it and are checking the details.",
+       "If you have already paid, you will also receive a payment confirmation with the full order summary. Please quote the reference above in any message about this order."];
+  const out = `<tr><td style="padding:24px 32px 0;">${paras.map(p => `<p style="margin:0 0 12px; font-size:15px; line-height:1.55; color:#1d1d1f;">${esc(p)}</p>`).join("")}</td></tr>`;
+  return shell("ITALIAN PRINTING COMPANY · VIP STUDIO", isQuote ? "Quote request received" : "Order received", ref, out, { lead });
 }
 
 module.exports = async (req, res) => {
@@ -84,8 +85,10 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  // Le pagine del sito mandano sempre l'header Origin: richieste senza, o da altri siti, vengono rifiutate.
   const origin = String(req.headers.origin || "");
-  if (origin && !/^https:\/\/(www\.)?italianprintingcompany\.com$/.test(origin)) return res.status(403).json({ error: "Forbidden" });
+  if (!G.SITE_ORIGIN.test(origin)) return res.status(403).json({ error: "Forbidden" });
+  if (!G.allow("ip:" + G.clientIp(req), 6, 10 * 60 * 1000)) return res.status(429).json({ error: "Too many requests" });
   const o = req.body && typeof req.body === "object" ? req.body : {};
   const fields = Array.isArray(o.fields) ? o.fields.slice(0, 60).filter(f => Array.isArray(f) && f.length === 2) : [];
   const map = {};
@@ -101,15 +104,16 @@ module.exports = async (req, res) => {
   const subject = clip(o.subject, 200) || ("VIP " + kind + " " + ref);
   const send = (to, subj, html, key, reply, attachments) => fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": key },
+    headers: { Authorization: `Bearer ${G.formsKey()}`, "Content-Type": "application/json", "Idempotency-Key": key },
     body: JSON.stringify({ from: FROM, to: [to], reply_to: reply, subject: subj, html, ...(attachments ? { attachments } : {}) })
   }).then(async r => ({ ok: r.ok, out: await r.json().catch(() => ({})) }));
   try {
-    const stamp = Date.now().toString(36);
-    const jobs = [send(SHOP, subject, shopHtml(o, map, ref, kind), "ord-shop-" + ref + "-" + kind + "-" + stamp, replyTo, att)];
-    if (kind !== "invoice" && o.autoresponse && isMail(email)) {
+    // Chiavi stabili: lo stesso modulo inviato di nuovo non genera email doppie (Resend, 24 h).
+    const jobs = [send(SHOP, subject, shopHtml(o, map, ref, kind), "ord-shop-" + ref + "-" + kind + "-" + G.digest([map, att ? att[0].filename : ""]), replyTo, att)];
+    // Al cliente al massimo 3 risposte automatiche l'ora per indirizzo, e solo una per riferimento.
+    if (kind !== "invoice" && o.autoresponse && isMail(email) && G.allow("to:" + email.toLowerCase(), 3, 60 * 60 * 1000)) {
       const cs = kind === "quote" ? "Your quote request #" + ref + " — Italian Printing Company" : "Your order #" + ref + " — Italian Printing Company";
-      jobs.push(send(email, cs, customerHtml(o, map, ref, kind), "ord-cust-" + ref + "-" + kind + "-" + stamp, SHOP));
+      jobs.push(send(email, cs, customerHtml(o, map, ref, kind), "ord-cust-" + ref + "-" + kind + "-" + G.digest(email.toLowerCase()), SHOP));
     }
     const [s, c] = await Promise.all(jobs);
     if (!s.ok) { console.error("Resend shop email error:", s.out); return res.status(502).json({ error: "Email not sent" }); }
