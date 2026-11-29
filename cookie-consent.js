@@ -21,12 +21,23 @@
     document.head.appendChild(s);
   }
   var grant = function () { gtag('consent', 'update', { analytics_storage: 'granted' }); };
-  var deny = function () { gtag('consent', 'update', { analytics_storage: 'denied' }); };
+  // Revoca completa: anche gli eventuali permessi pubblicitari concessi dai vecchi banner delle pagine.
+  var deny = function () { gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }); };
 
   // 2. Banner (same look as the homepage banner) + "Cookie settings" link in the footer
   var ready = function (fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); };
   ready(function () {
     var existing = document.querySelector('[data-if="showCookie"]'), box;
+    // Banner già presente nella pagina (homepage, cheap/custom print service): i suoi pulsanti
+    // salvano la scelta ma non aggiornavano il consenso Google già attivo. Qui lo colleghiamo:
+    // "Accept…" concede, qualunque altro pulsante (Essentials only) revoca subito.
+    if (existing) {
+      existing.addEventListener('click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!b || !existing.contains(b)) return;
+        if (/accept/i.test(b.textContent || '')) grant(); else deny();
+      });
+    }
     var open = function () {
       if (existing) { existing.hidden = false; existing.style.display = 'contents'; return; }
       box.hidden = false;
