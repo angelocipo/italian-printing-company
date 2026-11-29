@@ -666,3 +666,7 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-11-29b — VIP business cards page layout
 - site/vip-studio-business-cards.html: Product radio row (business cards / stickers / embossed), Quantity + Motives selects on one line (numbers only), paper-grid prices follow the number of motives, "Expected delivery" row moved above the prices, plan headings on one line, "UPS, anywhere in Italy" moved under "VAT/IVA/DELIVERY: included.", "Price:" row removed, mobile size cards in one column
+
+## export-2026-11-29c — VIP page hero/headline, lighter Examples page
+- site/vip-studio-business-cards.html: "VIP Studio · by invitation" label removed; hero image is now the business cards photo (img/bv.webp, already on the site); headline "your business cards, made with full attention."
+- site/examples.html: sections after the roll-up banners removed (Roll-up design card, Posters, Brochures/cards/flyers, Personalised products); videos no longer autoplay - they load only when the play button is tapped (page much lighter)
