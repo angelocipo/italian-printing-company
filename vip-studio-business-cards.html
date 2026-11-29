@@ -24,7 +24,7 @@
   a { color:#0071e3; text-decoration:none; }
   a:hover { color:#0059b8; }
   ::selection { background:#0071e3; color:#fff; }
-  @media (max-width:600px) { .vip-spec { grid-template-columns:1fr !important; gap:4px !important; } .vip-spec dt { margin-top:12px; padding-top:0 !important; } .vip-ptab { grid-template-columns:repeat(3,minmax(0,1fr)) !important; column-gap:4px !important; padding-left:8px !important; padding-right:8px !important; font-size:15px; } .vip-ptab > span:first-child { grid-column:1 / -1; padding-bottom:4px; } .vip-ptab label { padding:8px 4px !important; gap:4px !important; font-size:14px; justify-content:flex-start !important; } .vip-ptab > span { font-size:13px; } }
+  @media (max-width:600px) { .vip-spec { grid-template-columns:1fr !important; gap:4px !important; } [data-m=size] { grid-template-columns:1fr !important; } [data-m=size] > label { min-width:0; } [data-m=size] > label > span:last-child { min-width:0; overflow-wrap:anywhere; } .vip-spec dt { margin-top:12px; padding-top:0 !important; } .vip-ptab { grid-template-columns:repeat(3,minmax(0,1fr)) !important; column-gap:4px !important; padding-left:8px !important; padding-right:8px !important; font-size:15px; } .vip-ptab > span:first-child { grid-column:1 / -1; padding-bottom:4px; } .vip-ptab label { padding:8px 4px !important; gap:4px !important; font-size:14px; justify-content:flex-start !important; } .vip-ptab > span { font-size:13px; } }
   @media (max-width:900px) { .co-cols { grid-template-columns:minmax(0,1fr) !important; } .co-two { grid-template-columns:minmax(0,1fr) !important; } }
   @media (max-width:820px) { .vip-row { grid-template-columns:1fr !important; } .vip-hero-h { font-size:26px !important; } }
   .co-cols > *, .co-two > * { min-width:0; }
@@ -124,8 +124,6 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
         <dl class="vip-spec" style="margin:0; display:grid; grid-template-columns:auto 1fr; gap:14px 26px; font-size:17px; line-height:1.5;">
           <dt style="font-weight:600; color:#86868b;">Product :</dt>
           <dd style="margin:0; display:flex; flex-wrap:wrap; gap:8px; align-items:center;" data-m="prod"></dd>
-          <dt style="font-weight:600; color:#86868b;">In my order:</dt>
-          <dd style="margin:0;" data-m="inc"></dd>
           <div style="display:contents" data-m-wrap="">
           <dt style="font-weight:600; color:#86868b;">Print:</dt>
           <dd style="margin:0;" data-m="desc"></dd>
@@ -135,36 +133,8 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
           <dd style="margin:0;"><div style="display:flex; flex-wrap:wrap; gap:8px;"><a href="template/business-card-85x55.pdf" download onclick="event.stopPropagation()" style="display:inline-block; padding:5px 10px; border:1.5px solid #d2d2d7; border-radius:8px; background:#fff; font-size:12.5px; font-weight:600; color:#0071e3; text-decoration:none;">Template 85 × 55 mm (PDF)</a> <a href="template/business-card-90x50.pdf" download onclick="event.stopPropagation()" style="display:inline-block; padding:5px 10px; border:1.5px solid #d2d2d7; border-radius:8px; background:#fff; font-size:12.5px; font-weight:600; color:#0071e3; text-decoration:none;">Template 90 × 50 mm (PDF)</a> <a href="template/business-card-55x55.pdf" download onclick="event.stopPropagation()" style="display:inline-block; padding:5px 10px; border:1.5px solid #d2d2d7; border-radius:8px; background:#fff; font-size:12.5px; font-weight:600; color:#0071e3; text-decoration:none;">Template 55 × 55 mm (PDF)</a> </div><span style="display:block; margin-top:8px; font-size:14px; color:#6e6e73;">Add 2 mm bleed on each side and keep text 3 mm inside the edge. For portrait cards, rotate the template.</span></dd>
           <dt style="font-weight:600; color:#86868b; padding-top:8px;">Quantity:</dt>
           <dd style="margin:0; display:flex; flex-wrap:wrap; gap:8px;" data-m="qty"></dd>
-          <dt style="font-weight:600; color:#86868b; padding-top:8px;">Motives:</dt>
-          <dd style="margin:0;" data-m="mot"></dd>
           <dt style="font-weight:600; color:#86868b; padding-top:12px;">Paper:</dt>
           <dd style="margin:0; display:flex; flex-direction:column; gap:10px;" data-m="tab"></dd>
-          <dt style="font-weight:600; color:#86868b;">Price:</dt>
-          <dd style="margin:0; font-weight:700;" data-m="sub"></dd>
-          </div>
-        </dl>
-      </div>
-      <div style="background:#f5f5f7; border-radius:26px; padding:34px;" data-blk="b">
-        <dl class="vip-spec" style="margin:0; display:grid; grid-template-columns:auto 1fr; gap:14px 26px; font-size:17px; line-height:1.5;">
-          <dt style="font-weight:600; color:#86868b;">Product :</dt>
-          <dd style="margin:0; display:flex; flex-wrap:wrap; gap:8px; align-items:center;" data-m="prod"></dd>
-          <dt style="font-weight:600; color:#86868b;">In my order:</dt>
-          <dd style="margin:0;" data-m="inc"></dd>
-          <div style="display:contents" data-m-wrap="">
-          <dt style="font-weight:600; color:#86868b;">Print:</dt>
-          <dd style="margin:0;" data-m="desc"></dd>
-          <dt style="font-weight:600; color:#86868b; padding-top:8px;">Size:</dt>
-          <dd style="margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;" data-m="size"></dd>
-          <dt style="font-weight:600; color:#86868b;">Template:</dt>
-          <dd style="margin:0;"><div style="display:flex; flex-wrap:wrap; gap:8px;"><a href="template/business-card-85x55.pdf" download onclick="event.stopPropagation()" style="display:inline-block; padding:5px 10px; border:1.5px solid #d2d2d7; border-radius:8px; background:#fff; font-size:12.5px; font-weight:600; color:#0071e3; text-decoration:none;">Template 85 × 55 mm (PDF)</a> <a href="template/business-card-90x50.pdf" download onclick="event.stopPropagation()" style="display:inline-block; padding:5px 10px; border:1.5px solid #d2d2d7; border-radius:8px; background:#fff; font-size:12.5px; font-weight:600; color:#0071e3; text-decoration:none;">Template 90 × 50 mm (PDF)</a> <a href="template/business-card-55x55.pdf" download onclick="event.stopPropagation()" style="display:inline-block; padding:5px 10px; border:1.5px solid #d2d2d7; border-radius:8px; background:#fff; font-size:12.5px; font-weight:600; color:#0071e3; text-decoration:none;">Template 55 × 55 mm (PDF)</a> </div><span style="display:block; margin-top:8px; font-size:14px; color:#6e6e73;">Add 2 mm bleed on each side and keep text 3 mm inside the edge. For portrait cards, rotate the template.</span></dd>
-          <dt style="font-weight:600; color:#86868b; padding-top:8px;">Quantity:</dt>
-          <dd style="margin:0; display:flex; flex-wrap:wrap; gap:8px;" data-m="qty"></dd>
-          <dt style="font-weight:600; color:#86868b; padding-top:8px;">Motives:</dt>
-          <dd style="margin:0;" data-m="mot"></dd>
-          <dt style="font-weight:600; color:#86868b; padding-top:12px;">Paper:</dt>
-          <dd style="margin:0; display:flex; flex-direction:column; gap:10px;" data-m="tab"></dd>
-          <dt style="font-weight:600; color:#86868b;">Price:</dt>
-          <dd style="margin:0; font-weight:700;" data-m="sub"></dd>
           </div>
         </dl>
       </div>
@@ -172,7 +142,7 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
           <dt style="font-weight:600; color:#86868b;">Order before:</dt>
           <dd style="margin:0;"><span data-clock="" style="display:inline-block; font-size:19px; letter-spacing:1.5px; font-variant-numeric:tabular-nums; font-weight:700; color:#d70015;"></span><span data-countdown="" style="display:block; font-size:19px; font-weight:500; line-height:1.35; color:#1d1d1f; margin-top:4px; text-wrap:pretty; white-space:pre-line;"></span></dd>
           <dt style="font-weight:600; color:#86868b;">VAT/IVA/DELIVERY:</dt>
-          <dd style="margin:0;">included.</dd>
+          <dd style="margin:0;">included.<span style="display:block; font-size:15px; color:#6e6e73;">UPS, anywhere in Italy</span></dd>
         </dl><div style="border-top:1px solid rgba(0,0,0,0.12); margin-top:26px;"></div></div>
     </div>
   </section>
@@ -408,7 +378,7 @@ var PN={bc:'Business cards',st:'Soft Touch business cards',em:'Embossed (relief)
 var PS={bc:'Business cards',st:'Soft Touch cards',em:'Embossed cards'};
 var PD={bc:'double sided full color',st:'double sided full color, soft-touch finish',em:'double sided full color, relief (embossed) finish on one side'};
 var mk=function(id,prods,on){return {id:id,prods:prods,S:{p:prods[0],f:0,g:300,s:'std',q:250,mo:1,on:on},root:document.querySelector('[data-blk="'+id+'"]')};};
-var BS=[mk('a',['bc'],true),mk('b',['st','em'],false)];
+var BS=[mk('a',['bc','st','em'],true)];
 var cur=function(b){return BC[b.S.p];};
 var fm=function(b){return cur(b).f[b.S.f];};
 var pp=function(b,g){var a=fm(b).p;g=g||b.S.g;for(var i=0;i<a.length;i++)if(a[i].g===g)return a[i];return null;};
@@ -450,22 +420,21 @@ var chip=function(nm,v,on,t){return '<label style="'+CH+'"><input type="radio" n
 var render=function(b){fix(b);var S=b.S,id=b.id;
 var m=function(k){return b.root.querySelector('[data-m="'+k+'"]');};
 m('prod').innerHTML=b.prods.length>1?b.prods.map(function(k){return chip('bp'+id,k,S.p===k,PN[k]);}).join(''):'<span style="font-weight:600;">'+PN[S.p]+'</span>';
-m('inc').innerHTML=id==='a'?'<label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;"><input type="checkbox" name="inc'+id+'"'+(S.on?' checked':'')+' style="'+RD+'">Include '+(b.prods.length>1?'this product':'these cards')+' in my order</label>':'<label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;"><input type="checkbox" name="inc'+id+'"'+(S.on?' checked':'')+' style="'+RD+'">Add this product to my order</label>';
-b.root.querySelector('[data-m-wrap]').style.opacity=S.on?'1':'0.45';
 m('desc').textContent=PD[S.p];
 m('size').innerHTML=cur(b).f.map(function(f,i){var d=f.l.match(/([\d.]+) × ([\d.]+)/),w=+d[1],h=+d[2],k=44/Math.max(w,h),on=S.f===i;return '<label style="display:flex; align-items:center; gap:16px; background:'+(on?'#e8f1fc':'#fff')+'; border:1.5px solid '+(on?'#0071e3':'#d2d2d7')+'; border-radius:12px; padding:12px 16px; cursor:pointer; font-weight:500; font-size:16px; line-height:1.3;"><input type="radio" name="bf'+id+'" value="'+i+'"'+(on?' checked':'')+' style="position:absolute; opacity:0; pointer-events:none;"><span style="flex:none; width:52px; display:flex; justify-content:center;"><span style="display:block; width:'+Math.round(w*k)+'px; height:'+Math.round(h*k)+'px; background:#fff; border:2px solid #86868b; border-radius:2px;"></span></span><span>'+f.l.replace(/^(\w+) /,'$1,<br>')+'</span></label>';}).join('');
-m('qty').innerHTML='<select name="bq'+id+'" aria-label="Quantity" style="font:inherit; font-weight:600; font-size:17px; padding:11px 40px 11px 16px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; min-width:220px; cursor:pointer;">'+fm(b).q.map(function(q){return '<option value="'+q+'"'+(S.q===q?' selected':'')+'>'+fmtN(q)+' cards</option>';}).join('')+'</select>';
-m('mot').innerHTML='<select name="bm'+id+'" aria-label="Motives" style="font:inherit; font-weight:600; font-size:17px; padding:11px 40px 11px 16px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; min-width:220px; cursor:pointer;">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option value="'+n+'"'+(S.mo===n?' selected':'')+'>'+n+(n===1?' motive':' motives')+'</option>';}).join('')+'</select><span style="display:block; margin-top:8px; font-size:14px; color:#6e6e73;">Each motive has the quantity selected above. Every 2nd or further motive costs 90% of the first one. Max 10 motives.</span>';
+var SEL='font:inherit; font-weight:600; font-size:17px; padding:11px 34px 11px 14px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; width:100%; min-width:0; cursor:pointer;';
+var LB='display:flex; flex-direction:column; gap:4px; flex:1 1 150px; min-width:0; font-size:13px; font-weight:600; color:#86868b;';
+m('qty').innerHTML='<div style="display:flex; gap:12px; width:100%;"><label style="'+LB+'">Quantity<select name="bq'+id+'" aria-label="Quantity" style="'+SEL+'">'+fm(b).q.map(function(q){return '<option value="'+q+'"'+(S.q===q?' selected':'')+'>'+fmtN(q)+'</option>';}).join('')+'</select></label><label style="'+LB+'">Motives<select name="bm'+id+'" aria-label="Motives" style="'+SEL+'">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option value="'+n+'"'+(S.mo===n?' selected':'')+'>'+n+(n===1?' motive':' motives')+'</option>';}).join('')+'</select></label></div><span style="display:block; font-size:14px; color:#6e6e73;">Each motive has the quantity selected. Every 2nd or further motive costs 90% of the first one. Max 10 motives.</span>';
 var cols=['std','ft','ns'],GR='display:grid; grid-template-columns:minmax(0,1fr) 108px 108px 108px; column-gap:8px;';
-var h='<div class="vip-ptab" style="'+GR+' align-items:end; padding:0 6px 2px 16px; font-size:13px; line-height:1.3; color:#86868b;"><span>Price for '+fmtN(S.q)+' cards, 1 motive</span>'+cols.map(function(s){return '<span style="text-align:right;"><strong style="display:block; font-size:15px; color:#1d1d1f;">'+SNAME[s]+'</strong>'+RNG(b,s)+'</span>';}).join('')+'</div>';
-fm(b).p.forEach(function(x){h+='<div class="vip-ptab" style="'+GR+' align-items:center; background:#fff; border:1px solid #d2d2d7; border-radius:14px; padding:6px 6px 6px 16px;"><span style="min-width:0;">'+x.t+'</span>'+cols.map(function(s){var v=x[s]?x[s].p[qi(b)]:null,k=x.g+'|'+s;return v==null?'<span style="text-align:right; padding:8px 8px; color:#86868b;">—</span>':'<label data-cell="'+k+'" style="display:flex; align-items:center; justify-content:flex-end; gap:6px; padding:8px 8px; border-radius:10px; cursor:pointer; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;"><input type="radio" name="bopt'+id+'" value="'+k+'"'+(S.g===x.g&&S.s===s?' checked':'')+' style="width:16px; height:16px; margin:0; flex:none; accent-color:#0071e3;">'+money(v)+'</label>';}).join('')+'</div>';});
-h+='<div class="vip-ptab" style="'+GR+' align-items:start; padding:6px 14px 0 16px; font-size:14px; line-height:1.35; color:#1d1d1f;"><span style="font-weight:600;">Expected delivery<span style="display:block; font-weight:400; color:#6e6e73;">UPS, anywhere in Italy</span></span>'+cols.map(function(s){return '<span data-etacol="'+s+'" style="text-align:right; font-weight:600;">'+deliv(b,s)+'</span>';}).join('')+'</div>';
+var h='<div class="vip-ptab" style="'+GR+' align-items:start; padding:0 14px 2px 16px; font-size:11px; line-height:1.3; color:#86868b;"><span>Price for '+fmtN(S.q)+' cards, 1 motive</span>'+cols.map(function(s){return '<span style="text-align:right; white-space:nowrap;"><strong style="display:block; font-size:15px; color:#1d1d1f;">'+SNAME[s]+'</strong><span style="font-size:10px; white-space:nowrap;">'+RNG(b,s)+'</span></span>';}).join('')+'</div>';
+h+='<div class="vip-ptab" style="'+GR+' align-items:start; padding:6px 14px 8px 16px; font-size:14px; line-height:1.35; color:#1d1d1f;"><span style="font-weight:600;">Expected delivery</span>'+cols.map(function(s){return '<span data-etacol="'+s+'" style="text-align:right; font-weight:600;">'+deliv(b,s)+'</span>';}).join('')+'</div>';
+fm(b).p.forEach(function(x){h+='<div class="vip-ptab" style="'+GR+' align-items:center; background:#fff; border:1px solid #d2d2d7; border-radius:14px; padding:6px 6px 6px 16px;"><span style="min-width:0;">'+x.t+'</span>'+cols.map(function(s){var v=x[s]?x[s].p[qi(b)]:null,k=x.g+'|'+s;return v==null?'<span style="text-align:right; padding:8px 8px; color:#86868b;">—</span>':'<label data-cell="'+k+'" style="display:flex; align-items:center; justify-content:flex-end; gap:6px; padding:8px 8px; border-radius:10px; cursor:pointer; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;"><input type="radio" name="bopt'+id+'" value="'+k+'"'+(S.g===x.g&&S.s===s?' checked':'')+' style="width:16px; height:16px; margin:0; flex:none; accent-color:#0071e3;">'+money(MOT(v,S.mo))+'</label>';}).join('')+'</div>';});
 h+='<p style="margin:0; padding:0 16px; font-size:14px; line-height:1.45; color:#6e6e73; text-wrap:pretty;">Dates count from the working day we receive your order and print-ready PDF: before 09:00 Rome time, production starts the same day; after 09:00, it starts the next working day. UPS delivers during the day; a specific delivery hour can’t be booked.</p>';
 if(S.p!=='em'&&S.p!=='st')h+='<p style="margin:0; padding:0 16px; font-size:14px; line-height:1.45; color:#6e6e73; text-wrap:pretty;">Night Shift: on-time delivery is about 90% certain.</p>';
 m('tab').innerHTML=h;tick();};
 var tick=function(){BS.forEach(function(b){var S=b.S;b.root.querySelectorAll('[data-cell]').forEach(function(e){var on=e.getAttribute('data-cell')===S.g+'|'+S.s;e.style.background=on?'#e8f1fc':'';e.style.boxShadow=on?'inset 0 0 0 1.5px #0071e3':'';});b.root.querySelectorAll('[data-etacol]').forEach(function(e){e.textContent=deliv(b,e.getAttribute('data-etacol'));});var sb=b.root.querySelector('[data-m="sub"]');if(sb)sb.textContent=money(bprice(b))+' — '+fmtN(S.q)+' cards'+(S.mo>1?' × '+S.mo+' motives':'');});document.querySelectorAll('[data-price]').forEach(function(e){e.textContent=money(price());});document.querySelectorAll('[data-countdown]').forEach(function(e){e.textContent=valid();});document.querySelectorAll('[data-clock]').forEach(function(e){e.textContent=clock();});};
-BS.forEach(function(b){b.root.addEventListener('change',function(e){var t=e.target,n=t.name,S=b.S,id=b.id;if(n==='bp'+id){S.p=t.value;S.f=0;}else if(n==='bf'+id)S.f=+t.value;else if(n==='bq'+id)S.q=+t.value;else if(n==='bm'+id)S.mo=+t.value;else if(n==='bopt'+id){var x=t.value.split('|');S.g=+x[0];S.s=x[1];}else if(n==='inc'+id){S.on=t.checked;if(!BS.some(function(o){return o.S.on;}))BS[id==='a'?1:0].S.on=true;BS.forEach(render);return;}else return;render(b);});});
-var qp0=new URLSearchParams(location.search);if(qp0.get('p')==='st'||qp0.get('p')==='em'){BS[1].S.p=qp0.get('p');BS[1].S.on=true;BS[0].S.on=false;}
+BS.forEach(function(b){b.root.addEventListener('change',function(e){var t=e.target,n=t.name,S=b.S,id=b.id;if(n==='bp'+id){S.p=t.value;S.f=0;}else if(n==='bf'+id)S.f=+t.value;else if(n==='bq'+id)S.q=+t.value;else if(n==='bm'+id)S.mo=+t.value;else if(n==='bopt'+id){var x=t.value.split('|');S.g=+x[0];S.s=x[1];}else return;render(b);});});
+var qp0=new URLSearchParams(location.search);if(qp0.get('p')==='st'||qp0.get('p')==='em'){BS[0].S.p=qp0.get('p');}
 BS.forEach(render);setInterval(tick,1000);
 var ORD=function(){return ONB().map(function(b){var S=b.S,x=pp(b);return fmtN(S.q)+' business cards'+(S.mo>1?' × '+S.mo+' motives':'')+' — '+fm(b).l+', '+x.t+', '+PD[S.p]+', '+bspeed(b)+' — '+money(bprice(b));}).join('\n');};
 var sentW=$('[data-if="sent"]'),formW=$('[data-if="notSent"]'),diffW=$('[data-if="differentAddress"]');

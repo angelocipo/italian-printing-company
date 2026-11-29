@@ -663,3 +663,6 @@ Quote PDF: QR code back, placed under the URL (left).
 - "Tell us what you need. We reply ..." in the quote section on 14 pages
 - site/vip-studio-business-cards.html: Motives selector 1-10 (1st motive full price, each further motive 90%)
 - api/create-checkout-session.js: same motives pricing server-side (upload together with the VIP page)
+
+## export-2026-11-29b — VIP business cards page layout
+- site/vip-studio-business-cards.html: Product radio row (business cards / stickers / embossed), Quantity + Motives selects on one line (numbers only), paper-grid prices follow the number of motives, "Expected delivery" row moved above the prices, plan headings on one line, "UPS, anywhere in Italy" moved under "VAT/IVA/DELIVERY: included.", "Price:" row removed, mobile size cards in one column
