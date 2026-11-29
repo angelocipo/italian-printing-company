@@ -670,3 +670,6 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-11-29c — VIP page hero/headline, lighter Examples page
 - site/vip-studio-business-cards.html: "VIP Studio · by invitation" label removed; hero image is now the business cards photo (img/bv.webp, already on the site); headline "your business cards, made with full attention."
 - site/examples.html: sections after the roll-up banners removed (Roll-up design card, Posters, Brochures/cards/flyers, Personalised products); videos no longer autoplay - they load only when the play button is tapped (page much lighter)
+
+## export-2026-11-29d — Roll-up page card
+- site/vip-studio-rollup.html: Roll-up card re-ordered: title "Rollup-€70 each", then quantity (− 1 +), then the product description at full width; photos and videos removed from the card; "Fast Track" heading removed; "Total" line below Shipping / Pick up (updates with quantity and shipping or pick up); Google Maps link wraps inside the Pick up box
