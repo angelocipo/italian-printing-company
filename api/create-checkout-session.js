@@ -254,14 +254,16 @@ module.exports = async (req, res) => {
     const DESC = { bc: "double sided full color", st: "double sided full color, soft-touch finish", em: "double sided full color, relief (embossed) finish on one side" };
     PRODUCTS = []; const labels = [], seen = {};
     for (const it of body.bcs) {
-      const pr = BCD[String(it && it.pr)], fx = parseInt(it && it.f, 10), sp = String(it && it.s);
+      const pr = BCD[String(it && it.pr)], fx = parseInt(it && it.f, 10), sp = String(it && it.s), mo = it && it.m == null ? 1 : parseInt(it.m, 10);
       const fo = pr && pr.f[fx], po = fo && fo.p.find(x => x.g === parseInt(it.w, 10)), qx = fo ? fo.q.indexOf(parseInt(it.q, 10)) : -1;
-      if (!po || !po[sp] || qx < 0 || !(po[sp].p[qx] > 0) || seen[it.pr]) return res.status(400).json({ error: "Please choose size, quantity, paper and speed." });
+      if (!po || !po[sp] || qx < 0 || !(po[sp].p[qx] > 0) || seen[it.pr] || !(mo >= 1 && mo <= 10)) return res.status(400).json({ error: "Please choose size, quantity, paper and speed." });
       seen[it.pr] = 1;
       const qn = String(fo.q[qx]).replace(/\B(?=(\d{3})+(?!\d))/g, "."), dd = po[sp].d;
       const sn = SNB0[sp] + ", production " + (dd[0] === dd[1] ? dd[0] + " working day" + (dd[0] > 1 ? "s" : "") : dd[0] + "–" + dd[1] + " working days");
-      PRODUCTS.push({ name: qn + " business cards — " + fo.l + ", " + po.t + ", " + DESC[it.pr] + ", " + sn, amount: Math.round(po[sp].p[qx] * 100), quantity: 1 });
-      labels.push(qn + " business cards, " + po.g + "gsm, " + SNB0[sp]);
+      // Motives: the 1st motive at full price, every further motive at 90% of it (same quantity per motive). Keep in sync with the page (MOT).
+      const c1 = Math.round(po[sp].p[qx] * 100), cents = c1 + (mo - 1) * Math.round(c1 * 0.9);
+      PRODUCTS.push({ name: qn + " business cards" + (mo > 1 ? " × " + mo + " motives" : "") + " — " + fo.l + ", " + po.t + ", " + DESC[it.pr] + ", " + sn, amount: cents, quantity: 1 });
+      labels.push(qn + " business cards" + (mo > 1 ? " × " + mo + " motives" : "") + ", " + po.g + "gsm, " + SNB0[sp]);
     }
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     label = labels.join("; ").slice(0, 490);
@@ -296,15 +298,7 @@ module.exports = async (req, res) => {
     PRODUCTS = [{ name: qn + " flyers — A4, " + w + "gsm glossy paper, double sided full color, " + SN[sp], amount: A4F[w][sp][qi], quantity: 1 }];
     label = qn + " A4 flyers, " + w + "gsm glossy, " + SN[sp].split(",")[0];
   } else {
-    // Prodotto sconosciuto = errore visibile, MAI il prezzo di test da € 0,50.
-    // (Prima ogni pagina nuova non registrata qui veniva incassata a 50 centesimi.)
-    const key = String(body.paper || "");
-    const has = (k) => Object.prototype.hasOwnProperty.call(PAPERS, k);
-    const paper = has(key) ? PAPERS[key] : (/^ms[0-9]$/.test(key) ? PAPERS.am8 : null);
-    if (!paper) {
-      console.error("Unknown product key in checkout:", key.slice(0, 40), "page:", String(body.page || "").slice(0, 80));
-      return res.status(400).json({ error: "This product is not available for online payment. Please contact us to complete your order." });
-    }
+    const paper = PAPERS[body.paper] || (/^ms[0-9]$/.test(body.paper) ? PAPERS.am8 : PAPERS["170"]);
     if (paper.closes && Date.now() >= paper.closes) return res.status(410).json({ error: "This offer has ended. Contact us for a new quote." });
     const amount = Date.now() < (paper.deadline || DEADLINE) ? paper.before : paper.after;
     if (amount == null) return res.status(410).json({ error: paper.label + " is no longer available at this price." });
@@ -377,5 +371,4 @@ module.exports = async (req, res) => {
 
 module.exports.PAPERS = PAPERS;
 module.exports.RANA = RANA;
-module.exports.PAPERS = PAPERS; // usato da scripts/check-prices.js
 module.exports.DEADLINE = DEADLINE;
