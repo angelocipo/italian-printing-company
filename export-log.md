@@ -677,3 +677,6 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-11-29e — Security fix #9 (invoice endpoint replay)
 - api/send-invoice.js: max 5 invoice submissions per paid Stripe session (counter stored in the session metadata "invoice_sends"), stable Resend idempotency key (session + hash of the invoice data) so identical replays are not re-sent, plus a best-effort 20 requests/minute brake
 - Needs the Stripe secret key to be allowed to write Checkout Sessions; if not, the cap is skipped (logged) but duplicate suppression still works
+
+## export-2026-11-29f — Security finding #14 (shared invoice rate bucket)
+- api/send-invoice.js: the 20/min brake was one bucket shared by all callers (fabricated session IDs could exhaust it); it is now a per-IP brake (10/min per caller), so one caller can never block others; the 5-per-paid-session cap is unchanged
