@@ -684,3 +684,9 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-01a — Examples page: new videos and quote form
 - site/examples.html: new videos (tap to play): Foam board prints (new section), backdrop installation in Rome, roll-up banners; the first video is now the Dutch Ambassador's residence backdrop; the closing button is replaced by the home-page quote form (with "order now here:" above the Business cards / Roll-ups buttons)
 - NEW site/img/: foam-board-video.mp4/.webp, backdrop-install-video.mp4/.webp, rollup-video-3.mp4/.webp, backdrop-ambassade-video.mp4/.webp
+
+## export-2026-12-01b — Luci page (roll-ups + event backdrop), SEO
+- NEW site/vip-studio-luci.html: copy of the roll-up page (hidden from Google) with the event backdrop (size, installation/dismantling calendar, address) added as an optional item in the same order and one payment; roll-up volume pricing (units 1-10 € 70, 11-20 € 60, 21+ € 50; delivery € 10 each from 10 pcs); roll-up price in the right column; backdrop video = the Ambassador's residence one
+- api/create-checkout-session.js: luci page accepted as roll-up page; backdrop check/price moved to a shared function and accepted together with roll-ups on the luci page; tiered roll-up pricing and delivery for luci only
+- site/vip-studio-rollup.html, site/vip-studio-business-cards.html: now visible to Google (index) with new title and description
+- site/sitemap.xml: added these two pages
