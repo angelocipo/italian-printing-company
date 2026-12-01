@@ -701,3 +701,18 @@ Quote PDF: QR code back, placed under the URL (left).
 - NEW best-italian-printing-company-conferences-2027.html (BlogPosting + FAQPage schema, dated 2026-12-01)
 - sitemap.xml: added the new article
 - print-on-demand-italy.html: link to the article under "Conference printing in every Italian region"
+
+## export-2026-12-01e — Quote form on the 2027 conference article
+- best-italian-printing-company-conferences-2027.html: quote form (same as rome.html: event city, product buttons, other information, deadline, email) inserted just above "Seven questions…"; Source page = this article; form script + page timer (_t) added
+
+## export-2026-12-01f — New intro on the 2027 conference article
+- best-italian-printing-company-conferences-2027.html: the two intro paragraphs replaced with Angelo's text (verbatim)
+
+## export-2026-12-01g — Intro wording on the 2027 conference article
+- best-italian-printing-company-conferences-2027.html: "in a language you understand." -> "we comunicate in a language you understand." (verbatim)
+
+## export-2026-12-01h — Offset sentence on the 2027 conference article
+- best-italian-printing-company-conferences-2027.html: "we print 90% of the printing jobs in Offset print. We avoid digital print for quality reasons." (verbatim)
+
+## export-2026-12-01i — Intro wording on the 2027 conference article
+- best-italian-printing-company-conferences-2027.html: "Even the print quality matters," -> "Print quality matters," (verbatim)
