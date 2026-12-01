@@ -690,3 +690,7 @@ Quote PDF: QR code back, placed under the URL (left).
 - api/create-checkout-session.js: luci page accepted as roll-up page; backdrop check/price moved to a shared function and accepted together with roll-ups on the luci page; tiered roll-up pricing and delivery for luci only
 - site/vip-studio-rollup.html, site/vip-studio-business-cards.html: now visible to Google (index) with new title and description
 - site/sitemap.xml: added these two pages
+
+## export-2026-12-01c — VIP pages hidden from Google again
+- site/vip-studio-rollup.html, site/vip-studio-business-cards.html: back to noindex (hidden from Google); site/vip-order-confirmation-email.html: noindex added
+- site/sitemap.xml: the two pages removed again (no VIP page is listed). Supersedes the SEO part of export-2026-12-01b
