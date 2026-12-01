@@ -681,38 +681,6 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-11-29f — Security finding #14 (shared invoice rate bucket)
 - api/send-invoice.js: the 20/min brake was one bucket shared by all callers (fabricated session IDs could exhaust it); it is now a per-IP brake (10/min per caller), so one caller can never block others; the 5-per-paid-session cap is unchanged
 
-## export-2026-12-01a — Print on demand page repositioned for conferences
-- print-on-demand-italy.html: title "Conference Printing Across Italy | Print on Demand", H1 "Print on demand for conferences, anywhere in Italy.", new meta/og description, new section #conferences (venues + links to rome/milan/bologna/florence pages). URL unchanged.
-
-## export-2026-12-01b — Roll-up/business card links go to VIP order pages; Google Maps links go to the Business Profile
-- 43 links to printing-rollups-in-rome-italy.html (42 footer "Roll-up banners" + 1 in-text) now point to vip-studio-rollup.html
-- 10 links to business-cards-printing-italy.html now point to vip-studio-business-cards.html
-- 4 Google Maps links (footer map icon on index, custom-print-service-italy, cheap-print-service-italy; "Open in Google Maps" on print-shop-rome) now open the Italian Printing Company Business Profile: https://maps.google.com/maps?cid=7697776389704014649
-- 42 HTML files changed; only href values changed. Canonicals, sitemap and vercel.json untouched.
-
-## export-2026-12-01c — Shop closed on Saturday (WhatsApp Sat 8–12)
-- Removed Saturday from LocalBusiness openingHoursSpecification: index.html, contact.html, print-shop-rome.html, printer-in-italy.html
-- contact.html "Studio hours": Mon–Fri 8–12/15–18 (CET), Sat closed · WhatsApp 8–12
-- print-shop-rome.html: hours box "Saturday closed (WhatsApp 8:00–12:00)"; FAQ (visible + schema) says the shop is closed on Saturday, WhatsApp 8:00–12:00
-- printing-allianz-mico-milano.html, printing-events-europe.html: reply hours "Mon–Fri 8–12/15–18 CET and on WhatsApp on Saturday 8–12" (visible + FAQ schema)
-- "We reply … Sat 8-12" lines elsewhere unchanged (WhatsApp replies on Saturday are correct)
-
-## export-2026-12-01d — Article: best Italian printing company for conferences 2027
-- NEW best-italian-printing-company-conferences-2027.html (BlogPosting + FAQPage schema, dated 2026-12-01)
-- sitemap.xml: added the new article
-- print-on-demand-italy.html: link to the article under "Conference printing in every Italian region"
-
-## export-2026-12-01e — Quote form on the 2027 conference article
-- best-italian-printing-company-conferences-2027.html: quote form (same as rome.html: event city, product buttons, other information, deadline, email) inserted just above "Seven questions…"; Source page = this article; form script + page timer (_t) added
-
-## export-2026-12-01f — New intro on the 2027 conference article
-- best-italian-printing-company-conferences-2027.html: the two intro paragraphs replaced with Angelo's text (verbatim)
-
-## export-2026-12-01g — Intro wording on the 2027 conference article
-- best-italian-printing-company-conferences-2027.html: "in a language you understand." -> "we comunicate in a language you understand." (verbatim)
-
-## export-2026-12-01h — Offset sentence on the 2027 conference article
-- best-italian-printing-company-conferences-2027.html: "we print 90% of the printing jobs in Offset print. We avoid digital print for quality reasons." (verbatim)
-
-## export-2026-12-01i — Intro wording on the 2027 conference article
-- best-italian-printing-company-conferences-2027.html: "Even the print quality matters," -> "Print quality matters," (verbatim)
+## export-2026-12-01a — Examples page: new videos and quote form
+- site/examples.html: new videos (tap to play): Foam board prints (new section), backdrop installation in Rome, roll-up banners; the first video is now the Dutch Ambassador's residence backdrop; the closing button is replaced by the home-page quote form (with "order now here:" above the Business cards / Roll-ups buttons)
+- NEW site/img/: foam-board-video.mp4/.webp, backdrop-install-video.mp4/.webp, rollup-video-3.mp4/.webp, backdrop-ambassade-video.mp4/.webp
