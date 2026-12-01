@@ -689,3 +689,10 @@ Quote PDF: QR code back, placed under the URL (left).
 - 10 links to business-cards-printing-italy.html now point to vip-studio-business-cards.html
 - 4 Google Maps links (footer map icon on index, custom-print-service-italy, cheap-print-service-italy; "Open in Google Maps" on print-shop-rome) now open the Italian Printing Company Business Profile: https://maps.google.com/maps?cid=7697776389704014649
 - 42 HTML files changed; only href values changed. Canonicals, sitemap and vercel.json untouched.
+
+## export-2026-12-01c — Shop closed on Saturday (WhatsApp Sat 8–12)
+- Removed Saturday from LocalBusiness openingHoursSpecification: index.html, contact.html, print-shop-rome.html, printer-in-italy.html
+- contact.html "Studio hours": Mon–Fri 8–12/15–18 (CET), Sat closed · WhatsApp 8–12
+- print-shop-rome.html: hours box "Saturday closed (WhatsApp 8:00–12:00)"; FAQ (visible + schema) says the shop is closed on Saturday, WhatsApp 8:00–12:00
+- printing-allianz-mico-milano.html, printing-events-europe.html: reply hours "Mon–Fri 8–12/15–18 CET and on WhatsApp on Saturday 8–12" (visible + FAQ schema)
+- "We reply … Sat 8-12" lines elsewhere unchanged (WhatsApp replies on Saturday are correct)
