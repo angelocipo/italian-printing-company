@@ -683,3 +683,9 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-01a — Print on demand page repositioned for conferences
 - print-on-demand-italy.html: title "Conference Printing Across Italy | Print on Demand", H1 "Print on demand for conferences, anywhere in Italy.", new meta/og description, new section #conferences (venues + links to rome/milan/bologna/florence pages). URL unchanged.
+
+## export-2026-12-01b — Roll-up/business card links go to VIP order pages; Google Maps links go to the Business Profile
+- 43 links to printing-rollups-in-rome-italy.html (42 footer "Roll-up banners" + 1 in-text) now point to vip-studio-rollup.html
+- 10 links to business-cards-printing-italy.html now point to vip-studio-business-cards.html
+- 4 Google Maps links (footer map icon on index, custom-print-service-italy, cheap-print-service-italy; "Open in Google Maps" on print-shop-rome) now open the Italian Printing Company Business Profile: https://maps.google.com/maps?cid=7697776389704014649
+- 42 HTML files changed; only href values changed. Canonicals, sitemap and vercel.json untouched.
