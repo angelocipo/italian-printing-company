@@ -158,6 +158,29 @@ async function nexiCheckout(res, lines, ref, email, page) {
   }
 }
 
+// Event backdrop (vip-studio-backdrop.html and the combined luci page): validation and price, shared by both checkouts
+function backdropLine(h0, w0, ev0) {
+  const bh = Number(h0), bw = Number(w0), ev = ev0 || {};
+  if (!Number.isInteger(bh) || !Number.isInteger(bw) || bh < 100 || bh > 400 || bw < 100 || bw > 600) return { err: "Please choose a height of 100–400 cm and a width of 100–600 cm." };
+  const isoOk = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
+  const TM = /^(0[7-9]|1[0-9]|2[0-2]):(00|30)$/;
+  const addr = String(ev.addr || "").replace(/\s+/g, " ").trim().slice(0, 120);
+  if (!isoOk(ev.s) || !isoOk(ev.e) || !TM.test(String(ev.st || "")) || !TM.test(String(ev.et || "")) || addr.length < 6) return { err: "Please pick the installation and dismantling days and times, and enter the event address in Rome." };
+  const dayMs = iso => { const a = iso.split("-").map(Number); return Date.UTC(a[0], a[1] - 1, a[2]); };
+  const isoOf = ms => new Date(ms).toISOString().slice(0, 10);
+  const eas = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), dd = ((h + l - 7 * m + 114) % 31) + 1; return Date.UTC(y, mo - 1, dd); };
+  const OPEN_DAYS = ["2026-12-06"]; // Sunday opened on request
+  const noInst = iso => !OPEN_DAYS.includes(iso) && (new Date(dayMs(iso)).getUTCDay() === 0 || ["01-01","01-06","04-25","05-01","06-02","06-29","08-15","11-01","12-08","12-25","12-26"].includes(iso.slice(5)) || isoOf(eas(+iso.slice(0, 4)) + 86400000) === iso);
+  const todayRome = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+  if (dayMs(ev.s) < dayMs(todayRome) + 5 * 86400000 || dayMs(ev.e) < dayMs(ev.s) || dayMs(ev.e) > dayMs(ev.s) + 30 * 86400000 || noInst(ev.s) || noInst(ev.e) || (ev.s === ev.e && ev.et <= ev.st)) return { err: "These installation and dismantling days are not available. Please pick other days." };
+  const rawF = (w, h) => w * 0.002 + 29 + ((2 * h + 2 * w) / 100) * 50, baseC = Math.round(126500 * rawF(bw, bh) / rawF(585, 330));
+  const fd = iso => iso.slice(8) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
+  const line =
+    { name: ("Event backdrop — " + bw + " × " + bh + " cm, aluminium truss frame and fire-retardant PVC print, installation " + fd(ev.s) + " " + ev.st + ", dismantling " + fd(ev.e) + " " + ev.et + ", " + addr + " (Rome)").slice(0, 250), amount: baseC, quantity: 1 };
+  const lbl = ("Event backdrop " + bw + " × " + bh + " cm, installation " + fd(ev.s) + ", dismantling " + fd(ev.e)).slice(0, 490);
+  return { line, label: lbl };
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -219,13 +242,18 @@ module.exports = async (req, res) => {
       const C2 = { roll: { deadline: new Date("2026-11-25T09:00:00+01:00").getTime() }, pin70: { deadline: new Date("2026-11-23T09:00:00+01:00").getTime(), closes: new Date("2026-11-27T09:00:00+01:00").getTime() }, pin10: { deadline: new Date("2026-11-23T09:00:00+01:00").getTime(), closes: new Date("2026-11-27T09:00:00+01:00").getTime() }, post10: { deadline: new Date("2026-11-23T09:00:00+01:00").getTime(), closes: new Date("2026-11-27T09:00:00+01:00").getTime() } };
       const closes = c2 && C2[k] && C2[k].closes ? C2[k].closes : r.closes;
       if (closes && Date.now() >= closes) return res.status(410).json({ error: r.name + " is no longer available." });
-      const noDl = k === "roll" && String(body.page || "").includes("vip-studio-rollup");
+      const noDl = k === "roll" && /vip-studio-(rollup|luci)/.test(String(body.page || ""));
       const dl = c2 && C2[k] ? C2[k].deadline : k === "roll" && String(body.page || "").includes("vip-studio-constanza") ? new Date("2026-11-26T09:00:00+01:00").getTime() : r.deadline;
       const amount = !noDl && dl && Date.now() >= dl ? r.after : r.before;
       if (amount == null) return res.status(410).json({ error: r.name + " is no longer available." });
       const tier = r.tiers ? (r.tiers.find(t => t.q === parseInt((body.tiers || {})[k], 10)) || null) : null;
       if (r.tiers && !tier) return res.status(400).json({ error: "Please choose a quantity for " + r.name.split(" — ")[0] + "." });
       const tierAmt = tier ? (tier.a != null && !noDl && dl && Date.now() >= dl ? tier.a : tier.p) : amount;
+      if (k === "roll" && /vip-studio-luci/.test(String(body.page || ""))) {
+        // Luci: volume pricing, marginal: units 1-10 at 70, 11-20 at 60, 21+ at 50 (euros, VAT included). Keep in sync with the page.
+        [[10, 7000, ""], [20, 6000, " (units 11–20)"], [Infinity, 5000, " (units 21+)"]].reduce((lo, t) => { const n = Math.max(0, Math.min(q, t[0]) - lo); if (n) PRODUCTS.push({ name: r.name + t[2], amount: t[1], quantity: n }); return t[0]; }, 0);
+        continue;
+      }
       PRODUCTS.push({ name: tier ? tier.name : r.name, amount: tierAmt, quantity: q });
     }
     if (parseInt(body.items.fl, 10) > 0) {
@@ -243,9 +271,15 @@ module.exports = async (req, res) => {
       }
       PRODUCTS.push({ name: String(QS4[fi]).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " flyers — A4, " + fw + "gsm glossy paper, double sided full color, " + SN4[fs], amount: A4T[fw][fs][fi], quantity: 1 });
     }
+    let bdLabel = "";
+    if (body.bd && /vip-studio-luci/.test(String(body.page || ""))) {
+      const bd = backdropLine(body.bd.h, body.bd.w, body.bd.ev);
+      if (bd.err) return res.status(400).json({ error: bd.err });
+      PRODUCTS.push(bd.line); bdLabel = bd.label;
+    }
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
-    const rq = (PRODUCTS.find(x => x.name === RANA.roll.name) || {}).quantity || 0;
-    if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-(serbia|rollup|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
+    const rq = Math.max(0, Math.min(RANA.roll.max, parseInt(body.items.roll, 10) || 0));
+    if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-luci/.test(String(body.page || "")) && rq >= 10 ? 1000 * rq : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
     label = PRODUCTS.map(x => x.quantity + "x " + x.name).join("; ").slice(0, 490);
   } else if (body.paper === "bc" && Array.isArray(body.bcs) && body.bcs.length && body.bcs.length <= 2) {
     // Business cards (vip-studio-business-cards.html): Strategic Prices (5515), Soft Touch (5517), Embossed (202); euros VAT included, from api/_pricing-data.js. One or two lines per order. Keep in sync with the page.
@@ -268,26 +302,10 @@ module.exports = async (req, res) => {
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     label = labels.join("; ").slice(0, 490);
   } else if (body.paper === "backdrop") {
-    // Event backdrop (vip-studio-backdrop.html): custom size 100–400 cm high, 100–600 cm wide; 585 × 330 cm = € 1.265,00 final (VAT, installation and dismantling in Rome included), other sizes scale with the shop formula. Keep in sync with vip-studio-backdrop.html
-    const bh = Number(body.h), bw = Number(body.w), ev = body.ev || {};
-    if (!Number.isInteger(bh) || !Number.isInteger(bw) || bh < 100 || bh > 400 || bw < 100 || bw > 600) return res.status(400).json({ error: "Please choose a height of 100–400 cm and a width of 100–600 cm." });
-    const isoOk = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x || ""));
-    const TM = /^(0[7-9]|1[0-9]|2[0-2]):(00|30)$/;
-    const addr = String(ev.addr || "").replace(/\s+/g, " ").trim().slice(0, 120);
-    if (!isoOk(ev.s) || !isoOk(ev.e) || !TM.test(String(ev.st || "")) || !TM.test(String(ev.et || "")) || addr.length < 6) return res.status(400).json({ error: "Please pick the installation and dismantling days and times, and enter the event address in Rome." });
-    const dayMs = iso => { const a = iso.split("-").map(Number); return Date.UTC(a[0], a[1] - 1, a[2]); };
-    const isoOf = ms => new Date(ms).toISOString().slice(0, 10);
-    const eas = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), dd = ((h + l - 7 * m + 114) % 31) + 1; return Date.UTC(y, mo - 1, dd); };
-    const OPEN_DAYS = ["2026-12-06"]; // Sunday opened on request
-    const noInst = iso => !OPEN_DAYS.includes(iso) && (new Date(dayMs(iso)).getUTCDay() === 0 || ["01-01","01-06","04-25","05-01","06-02","06-29","08-15","11-01","12-08","12-25","12-26"].includes(iso.slice(5)) || isoOf(eas(+iso.slice(0, 4)) + 86400000) === iso);
-    const todayRome = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
-    if (dayMs(ev.s) < dayMs(todayRome) + 5 * 86400000 || dayMs(ev.e) < dayMs(ev.s) || dayMs(ev.e) > dayMs(ev.s) + 30 * 86400000 || noInst(ev.s) || noInst(ev.e) || (ev.s === ev.e && ev.et <= ev.st)) return res.status(400).json({ error: "These installation and dismantling days are not available. Please pick other days." });
-    const rawF = (w, h) => w * 0.002 + 29 + ((2 * h + 2 * w) / 100) * 50, baseC = Math.round(126500 * rawF(bw, bh) / rawF(585, 330));
-    const fd = iso => iso.slice(8) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4);
-    PRODUCTS = [
-      { name: ("Event backdrop — " + bw + " × " + bh + " cm, aluminium truss frame and fire-retardant PVC print, installation " + fd(ev.s) + " " + ev.st + ", dismantling " + fd(ev.e) + " " + ev.et + ", " + addr + " (Rome)").slice(0, 250), amount: baseC, quantity: 1 }
-    ];
-    label = ("Event backdrop " + bw + " × " + bh + " cm, installation " + fd(ev.s) + ", dismantling " + fd(ev.e)).slice(0, 490);
+    const bd = backdropLine(body.h, body.w, body.ev);
+    if (bd.err) return res.status(400).json({ error: bd.err });
+    PRODUCTS = [bd.line];
+    label = bd.label;
   } else if (body.paper === "a4f") {
     // A4 flyers (vip-studio-a4-flyers.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents. Rolling 09:00 cut-off, never closes. Keep in sync with the page.
     const A4F = { "130": { std: [5589, 7644, 9046, 11062], ft: [11244, 13301, 14701, 16717], ns: [14937, 16994, 18394, 20986] }, "170": { std: [7371, 9475, 11320, 14800], ft: [13026, 15130, 16975, 20455], ns: [16719, 18823, 20668, 24726] }, "250": { std: [5684, 9990, 12221, 15975], ft: [11341, 15645, 17876, 21630], ns: [15034, 19338, 21570, 25901] } };
