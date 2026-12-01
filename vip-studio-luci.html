@@ -89,11 +89,12 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
       <a href="/" style="display:flex; align-items:center; gap:9px;">
         <img src="img/ipc-logo.webp" alt="Italian Printing Company" style="height:28px; width:auto; display:block;">
       </a>
-      <div style="display:flex; align-items:center; gap:20px;">
-        <span style="font-size:12.5px; color:#86868b;">VIP Studio</span>
+      <div style="display:flex; align-items:center; gap:30px;">
+        <a href="examples.html" style="font-size:12.5px; color:#1d1d1f; text-decoration:none; opacity:0.85;">Examples</a>
+        <a href="https://italianprintingcompanyreviews.com/" target="_blank" rel="noopener" style="font-size:12.5px; color:#1d1d1f; text-decoration:none; opacity:0.85;">Reviews</a>
         <a href="https://api.whatsapp.com/send/?phone=393396021366&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#fff; background:#25D366; padding:6px 14px; border-radius:980px; font-weight:500;">
           <svg viewBox="0 0 32 32" width="14" height="14" fill="#fff" aria-hidden="true"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.115.553 4.1 1.523 5.823L4 29l8.4-1.49A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.6c-1.84 0-3.56-.5-5.04-1.37l-.36-.21-4.98.88.9-4.86-.235-.375A9.56 9.56 0 0 1 6.4 15c0-5.29 4.31-9.6 9.6-9.6s9.6 4.31 9.6 9.6-4.31 9.6-9.6 9.6z"></path></svg>
-          Talk to Angelo
+          Get a quote
         </a>
       </div>
     </div>
@@ -152,16 +153,16 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
           <dd style="margin:0;">Aluminium truss frame and fire-retardant PVC print in high definition. Our team delivers, installs, levels and dismantles it. Rome only.</dd>
           <dt style="font-weight:600; color:#86868b; padding-top:10px;">Height:</dt>
           <dd style="margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:14px;" data-bd="h">
-            <input type="number" inputmode="numeric" name="bdh" min="100" max="400" step="1" value="300" aria-label="Height in cm" style="font:inherit; font-weight:600; font-size:17px; padding:11px 12px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; width:110px;">
+            <input type="number" inputmode="numeric" name="bdh" min="100" max="400" step="1" value="256" aria-label="Height in cm" style="font:inherit; font-weight:600; font-size:17px; padding:11px 12px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; width:110px;">
             <span style="font-weight:600;">cm</span>
-            <input type="range" name="bdrh" min="100" max="400" step="1" value="300" aria-label="Height slider" style="flex:1 1 220px; min-width:180px; accent-color:#0071e3;">
+            <input type="range" name="bdrh" min="100" max="400" step="1" value="256" aria-label="Height slider" style="flex:1 1 220px; min-width:180px; accent-color:#0071e3;">
             <span style="flex-basis:100%; font-size:14px; color:#6e6e73;">100–400 cm</span>
           </dd>
           <dt style="font-weight:600; color:#86868b; padding-top:10px;">Width:</dt>
           <dd style="margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:14px;" data-bd="w">
-            <input type="number" inputmode="numeric" name="bdw" min="100" max="600" step="1" value="585" aria-label="Width in cm" style="font:inherit; font-weight:600; font-size:17px; padding:11px 12px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; width:110px;">
+            <input type="number" inputmode="numeric" name="bdw" min="100" max="600" step="1" value="256" aria-label="Width in cm" style="font:inherit; font-weight:600; font-size:17px; padding:11px 12px; border:1px solid #d2d2d7; border-radius:12px; background:#fff; color:#1d1d1f; width:110px;">
             <span style="font-weight:600;">cm</span>
-            <input type="range" name="bdrw" min="100" max="600" step="1" value="585" aria-label="Width slider" style="flex:1 1 220px; min-width:180px; accent-color:#0071e3;">
+            <input type="range" name="bdrw" min="100" max="600" step="1" value="256" aria-label="Width slider" style="flex:1 1 220px; min-width:180px; accent-color:#0071e3;">
             <span style="flex-basis:100%; font-size:14px; color:#6e6e73;">100–600 cm</span>
           </dd>
           <dt style="font-weight:600; color:#86868b; padding-top:8px;">Installation and dismantling:</dt>
@@ -181,8 +182,8 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
               <input type="text" name="bdaddr" maxlength="120" placeholder="Street, number, venue" style="width:100%; font-size:16px; font-family:inherit; color:#1d1d1f; background:#fff; border:1px solid #e2e2e4; border-radius:13px; padding:13px 15px; outline:none;"></div>
             <p style="font-size:13px; line-height:1.45; color:#6e6e73; margin:8px 0 0;"><strong style="color:#1d1d1f;">Event in a ZTL (restricted traffic zone)?</strong> The organisation must arrange a free pass so our vehicle can enter for installation and dismantling.</p>
           </dd>
-          <dt style="font-weight:600; color:#86868b;">Price:</dt>
-          <dd style="margin:0; font-weight:700;"><span data-bd="sub"></span><span style="display:block; font-size:14px; font-weight:400; color:#6e6e73; margin-top:4px;">VAT/IVA/INSTALLATION: included.</span></dd>
+          <dt style="display:none;">Price:</dt>
+          <dd style="margin:0; grid-column:1 / -1; text-align:right; font-weight:700; font-size:19px; font-variant-numeric:tabular-nums;"><span data-bd="sub"></span><span style="display:block; font-size:14px; font-weight:400; color:#6e6e73; margin-top:4px;">VAT/IVA/INSTALLATION: included.</span></dd>
         </dl>
         </div>
       </div>
@@ -441,7 +442,7 @@ var q=$('[data-qty="roll"]');if(q){q.textContent=Q.roll;q.parentNode.parentNode.
 document.querySelectorAll('input[name=prod]').forEach(function(r){r.addEventListener('change',function(){Q[r.value]=r.checked?1:0;tick();});});
 document.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){if(off('roll'))return;Q.roll=Math.max(BDON?0:1,Math.min(50,Q.roll+(+b.getAttribute('data-step'))));tick();});});
 /* ---- event backdrop (same rules as vip-studio-backdrop.html) ---- */
-var BD={h:300,w:585,s:'',e:'',st:'',et:'',addr:'',ym:''};
+var BD={h:256,w:256,s:'',e:'',st:'',et:'',addr:'',ym:''};
 var bdRaw=function(){return BD.w*0.002+29+((2*BD.h+2*BD.w)/100)*50;};
 var bdBase=function(){return Math.round(126500*bdRaw()/(585*0.002+29+((2*330+2*585)/100)*50));};
 var NOTICE=5,SPAN=30;
@@ -471,7 +472,7 @@ q$('cal').innerHTML='<div style="display:flex; align-items:center; justify-conte
 var msg=calMsg?'<span style="color:#b3261e;">'+calMsg+'</span>':!BD.s?'Pick the installation day (at least '+NOTICE+' days from today).':!BD.e?'Now pick the dismantling day (can be the same day).':'Installation '+fmtE(BD.s)+', dismantling '+fmtE(BD.e)+'. Click a day to start over.';
 q$('calhint').innerHTML=msg+'<br>No installation or dismantling on Sundays and public holidays.';
 q$('stl').textContent='Installation time'+(BD.s?' '+fmtE(BD.s):'');q$('etl').textContent='Dismantling time'+(BD.e?' '+fmtE(BD.e):'');};
-var bdTick=function(){var el=q$('sub');if(el)el.textContent=money(bdBase()/100)+' \u2014 backdrop '+BD.w+' \u00d7 '+BD.h+' cm';tick();};
+var bdTick=function(){var el=q$('sub');if(el)el.textContent=money(bdBase()/100);tick();};
 var clamp=function(v,lo,hi){v=Math.round(+v);if(isNaN(v))v=lo;return Math.max(lo,Math.min(hi,v));};
 var syncDim=function(k,v,fin){var lo=100,hi=k==='h'?400:600;var n=bdroot.querySelector('input[name="bd'+k+'"]'),r=bdroot.querySelector('input[name="bdr'+k+'"]');var c=clamp(v,lo,hi);BD[k]=c;r.value=c;if(fin||(+n.value>=lo&&+n.value<=hi))n.value=(fin||n!==document.activeElement)?c:n.value;bdTick();};
 bdroot.addEventListener('input',function(e){var n=e.target.name||'';var m=/^bd(r?)([hw])$/.exec(n);if(m)syncDim(m[2],e.target.value,m[1]==='r');if(n==='bdaddr'){BD.addr=e.target.value;tick();}});

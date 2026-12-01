@@ -698,3 +698,10 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-01d — Luci page refinements
 - site/vip-studio-luci.html: roll-up card: title "Rollup" (price block at the top right removed); under the description Subtotal (roll-ups only), Transport, Total (right aligned) and under the Total the all-in price each in brackets (roll-ups + transport divided by quantity); order lines show the roll-up price each in brackets (price / quantity); shipping button text includes "€ 10 each from 10 pcs" and wraps on phones; backdrop video = Ambassador's residence one
 - No server change since export-2026-12-01b (api/create-checkout-session.js there is current)
+
+## export-2026-12-01e — Same header menu as the home page on all VIP pages
+- 25 pages site/vip-studio*.html: header now shows Examples, Reviews and the green "Get a quote" button (same as index.html) instead of "VIP Studio" and "Talk to Angelo". Not touched: vip-studio-taylor.html (redirect stub) and vip-studio-test.html (internal payment test, no header)
+- site/vip-studio-luci.html: the backdrop opens at 256 x 256 cm by default
+
+## export-2026-12-01f — Luci: backdrop price on the right
+- site/vip-studio-luci.html: in the backdrop card the price is right aligned (just the amount, "VAT/IVA/INSTALLATION: included." below it)
