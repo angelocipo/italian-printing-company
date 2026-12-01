@@ -694,3 +694,7 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-01c — VIP pages hidden from Google again
 - site/vip-studio-rollup.html, site/vip-studio-business-cards.html: back to noindex (hidden from Google); site/vip-order-confirmation-email.html: noindex added
 - site/sitemap.xml: the two pages removed again (no VIP page is listed). Supersedes the SEO part of export-2026-12-01b
+
+## export-2026-12-01d — Luci page refinements
+- site/vip-studio-luci.html: roll-up card: title "Rollup" (price block at the top right removed); under the description Subtotal (roll-ups only), Transport, Total (right aligned) and under the Total the all-in price each in brackets (roll-ups + transport divided by quantity); order lines show the roll-up price each in brackets (price / quantity); shipping button text includes "€ 10 each from 10 pcs" and wraps on phones; backdrop video = Ambassador's residence one
+- No server change since export-2026-12-01b (api/create-checkout-session.js there is current)
