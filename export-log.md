@@ -696,3 +696,8 @@ Quote PDF: QR code back, placed under the URL (left).
 - print-shop-rome.html: hours box "Saturday closed (WhatsApp 8:00–12:00)"; FAQ (visible + schema) says the shop is closed on Saturday, WhatsApp 8:00–12:00
 - printing-allianz-mico-milano.html, printing-events-europe.html: reply hours "Mon–Fri 8–12/15–18 CET and on WhatsApp on Saturday 8–12" (visible + FAQ schema)
 - "We reply … Sat 8-12" lines elsewhere unchanged (WhatsApp replies on Saturday are correct)
+
+## export-2026-12-01d — Article: best Italian printing company for conferences 2027
+- NEW best-italian-printing-company-conferences-2027.html (BlogPosting + FAQPage schema, dated 2026-12-01)
+- sitemap.xml: added the new article
+- print-on-demand-italy.html: link to the article under "Conference printing in every Italian region"
