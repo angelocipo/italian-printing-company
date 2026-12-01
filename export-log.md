@@ -680,3 +680,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-11-29f — Security finding #14 (shared invoice rate bucket)
 - api/send-invoice.js: the 20/min brake was one bucket shared by all callers (fabricated session IDs could exhaust it); it is now a per-IP brake (10/min per caller), so one caller can never block others; the 5-per-paid-session cap is unchanged
+
+## export-2026-12-01a — Print on demand page repositioned for conferences
+- print-on-demand-italy.html: title "Conference Printing Across Italy | Print on Demand", H1 "Print on demand for conferences, anywhere in Italy.", new meta/og description, new section #conferences (venues + links to rome/milan/bologna/florence pages). URL unchanged.
