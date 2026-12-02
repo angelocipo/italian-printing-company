@@ -286,7 +286,7 @@ module.exports = async (req, res) => {
     }
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     const rq = Math.max(0, Math.min(RANA.roll.max, parseInt(body.items.roll, 10) || 0));
-    if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-luci/.test(String(body.page || "")) && rq >= 10 ? 1000 * rq : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
+    if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-luci/.test(String(body.page || "")) ? Math.min(12000, rq >= 10 ? 1000 * rq : 2000 + 1500 * (rq - 1)) : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
     label = PRODUCTS.map(x => x.quantity + "x " + x.name).join("; ").slice(0, 490);
   } else if (body.paper === "bc" && Array.isArray(body.bcs) && body.bcs.length && body.bcs.length <= 2) {
     // Business cards (vip-studio-business-cards.html): Strategic Prices (5515), Soft Touch (5517), Embossed (202); euros VAT included, from api/_pricing-data.js. One or two lines per order. Keep in sync with the page.
