@@ -712,3 +712,15 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02b — Luci: roll-up transport capped at € 120
 - site/vip-studio-luci.html and api/create-checkout-session.js: roll-up transport on the luci page never exceeds € 120 (page, texts and server price list)
+
+## export-2026-12-02c — Luci: roll-up photo
+- site/vip-studio-luci.html: roll-up card shows a photo (img/rollup-shop-1.webp, already on the site) above the description
+
+## export-2026-12-02d — Luci: own roll-up photo
+- site/vip-studio-luci.html: roll-up card photo replaced with the printed roll-up photo supplied by Angelo
+- NEW site/img/rollup-print-1.webp (520 x 1102, 47 KB)
+
+## export-2026-12-02e — Book photo; both new photos on the Examples page
+- site/vip-studio-luci.html: perfect bound book card shows a photo of the printed book
+- site/examples.html: roll-up photo added to "Roll-up banners"; new section "Perfect bound books" with the book photo
+- NEW site/img/perfect-bound-book.webp (900 x 675, 53 KB). The roll-up photo img/rollup-print-1.webp was already uploaded with export-2026-12-02d
