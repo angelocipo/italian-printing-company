@@ -277,6 +277,13 @@ module.exports = async (req, res) => {
       if (bd.err) return res.status(400).json({ error: bd.err });
       PRODUCTS.push(bd.line); bdLabel = bd.label;
     }
+    if (body.bk && /vip-studio-luci/.test(String(body.page || ""))) {
+      // Perfect bound book (Flyeralarm brochure with spine, A4, cover 250 g + matt lamination, 104 pages inside 130 g, 4/4): Flyeralarm price excl. VAT x 1.6 x 1.22, cents, delivery included. Keep in sync with vip-studio-luci.html
+      const BKT = { "200": { std: 331446, ex: 386008 }, "300": { std: 361791, ex: 424681 } };
+      const bq = String(parseInt(body.bk.q, 10)), bs = String(body.bk.s);
+      if (!BKT[bq] || !BKT[bq][bs]) return res.status(400).json({ error: "Please choose copies and production time for the book." });
+      PRODUCTS.push({ name: bq + " perfect bound books — A4 portrait, cover 250 g matt coated paper with matt lamination on the front, inside 100 pages (104 in total) 130 g matt coated paper, 4/4 colour, " + (bs === "ex" ? "Express, production 3–4 working days" : "Standard, production 6–9 working days") + ", delivery included", amount: BKT[bq][bs], quantity: 1 });
+    }
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     const rq = Math.max(0, Math.min(RANA.roll.max, parseInt(body.items.roll, 10) || 0));
     if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-luci/.test(String(body.page || "")) && rq >= 10 ? 1000 * rq : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
