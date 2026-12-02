@@ -772,3 +772,11 @@ Quote PDF: QR code back, placed under the URL (left).
 - all 72 site/*.html pages: all rounded corners are squircles (one CSS rule per page, circles excluded; each element keeps its own radius)
 - site/index.html + site/img/logo-wpp.webp (new): World Press Photo (WPP) logo added to "Companies we've worked with"
 - site/index.html: on screens 900px and wider the 7 client logos fit on one row (smaller squares when needed)
+
+## export-2026-12-02n — Examples: World Press Photo row
+- site/examples.html: new row "World Press Photo" with the logo and 5 photos (4:3)
+- site/img/wpp-1.webp ... wpp-5.webp, site/img/wpp-logo.webp (new)
+- site/examples.html: 7 small vertical videos (360x640, no audio, 0.1-1 MB each) under the World Press Photo photos; 1 of the 8 sent videos was a duplicate and was skipped
+- site/img/wpp-video-1..7.mp4 and .webp posters (new)
+- site/examples.html: title "Work we have delivered." on one line
+- site/examples.html: World Press Photo text now ends "produced and delivered in Rome in November 2023."
