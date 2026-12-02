@@ -709,3 +709,6 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02a — Luci: perfect bound book
 - site/vip-studio-luci.html: new optional card "Perfect bound book" (A4 portrait, cover 4 pages 250 g matt + matt lamination front, inside 104 pages 130 g matt, 4/4): 200 or 300 copies, Standard (6-9 working days) or Express (3-4); delivery included; expected delivery date shown; in the same order and payment as roll-ups and backdrop; shipping address asked when a book is ordered
 - api/create-checkout-session.js: book accepted on the luci page only, server price list (cents, VAT included, Flyeralarm excl. VAT x 1.6 x 1.22): 200 std 3.314,46 / 200 express 3.860,08 / 300 std 3.617,91 / 300 express 4.246,81
+
+## export-2026-12-02b — Luci: roll-up transport capped at € 120
+- site/vip-studio-luci.html and api/create-checkout-session.js: roll-up transport on the luci page never exceeds € 120 (page, texts and server price list)
