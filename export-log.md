@@ -724,3 +724,14 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/vip-studio-luci.html: perfect bound book card shows a photo of the printed book
 - site/examples.html: roll-up photo added to "Roll-up banners"; new section "Perfect bound books" with the book photo
 - NEW site/img/perfect-bound-book.webp (900 x 675, 53 KB). The roll-up photo img/rollup-print-1.webp was already uploaded with export-2026-12-02d
+
+## export-2026-12-02f — XXXL roll-up on the luci and roll-up pages
+- site/vip-studio-luci.html, site/vip-studio-rollup.html: new optional card "XXXL roll-up" (imported from tipografia.online/prodotto/stampa-roll-up-200-240-200-cm): sizes 200 x 200 and 240 x 200 cm; with frame and bag € 384 / € 550, print only (customer changes the banner) € 94 / € 115, print only (we change the banner) € 134 / € 155; quantity 1-10; template PDFs linked from tipografia.online; transport UPS Italy € 99 once per order, free with pick-up; the rental option is not offered; in the same order and payment as the normal roll-ups (luci also backdrop and book)
+- api/create-checkout-session.js: XXXL accepted on these two pages only (server price list in cents) plus the € 99 delivery line
+
+## export-2026-12-02g — Luci: roll-up text left, photo right
+- site/vip-studio-luci.html: in the roll-up card the description is in the left column and the photo in the right column (screens 700 px and wider; on phones the photo stays above the text)
+
+## export-2026-12-02h — XXXL roll-up photo on the luci and roll-up pages
+- site/vip-studio-luci.html, site/vip-studio-rollup.html: the XXXL roll-up card shows a photo (240 x 200 cm roll-up in a shop window in Rome)
+- NEW site/img/rollup-xxxl-1.webp (900 x 675, 88 KB)
