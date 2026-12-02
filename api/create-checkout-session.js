@@ -277,6 +277,23 @@ module.exports = async (req, res) => {
       if (bd.err) return res.status(400).json({ error: bd.err });
       PRODUCTS.push(bd.line); bdLabel = bd.label;
     }
+    if (body.nc && /vip-studio-luci/.test(String(body.page || ""))) {
+      // 25 folded name cards for speakers (ISSA), € 50,80 VAT included. Keep in sync with vip-studio-luci.html
+      PRODUCTS.push({ name: "25 × A4 folded name cards for speakers, including ISSA logo and NAME in caps, open size A3, fold on top", amount: 5080, quantity: 1 });
+    }
+    if (body.rs && /vip-studio-luci/.test(String(body.page || ""))) {
+      PRODUCTS.push({ name: "25 × A4 folded RESERVED signs for VIPs for front rows in conference, open size A3, fold on top", amount: 5080, quantity: 1 });
+    }
+    let xlQty = 0;
+    if (body.xl && /vip-studio-(rollup|luci)/.test(String(body.page || ""))) {
+      // XXXL roll-up (tipografia.online/prodotto/stampa-roll-up-200-240-200-cm), euros VAT included: with frame, print only (customer changes the banner), print only (we change the banner). Keep in sync with the pages.
+      const XLT = { frame: { "200": 38400, "240": 55000 }, diy: { "200": 9400, "240": 11500 }, svc: { "200": 13400, "240": 15500 } };
+      const XLD = { frame: "with aluminium frame (pull-out foot) and carry bag", diy: "print only, banner change by the customer", svc: "print only, banner change by us" };
+      const xo = String(body.xl.o), xz = String(body.xl.z), xq = parseInt(body.xl.q, 10);
+      if (!XLT[xo] || !XLT[xo][xz] || !(xq >= 1 && xq <= 10)) return res.status(400).json({ error: "Please choose version, size and quantity for the XXXL roll-up." });
+      PRODUCTS.push({ name: "XXXL roll-up " + xz + " × 200 cm — 4/0 colour on two-layer synthetic paper, " + XLD[xo], amount: XLT[xo][xz], quantity: xq });
+      xlQty = xq;
+    }
     if (body.bk && /vip-studio-luci/.test(String(body.page || ""))) {
       // Perfect bound book (Flyeralarm brochure with spine, A4, cover 250 g + matt lamination, 104 pages inside 130 g, 4/4): Flyeralarm price excl. VAT x 1.6 x 1.22, cents, delivery included. Keep in sync with vip-studio-luci.html
       const BKT = { "200": { std: 331446, ex: 386008 }, "300": { std: 361791, ex: 424681 } };
@@ -287,6 +304,7 @@ module.exports = async (req, res) => {
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     const rq = Math.max(0, Math.min(RANA.roll.max, parseInt(body.items.roll, 10) || 0));
     if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-luci/.test(String(body.page || "")) ? Math.min(12000, rq >= 10 ? 1000 * rq : 2000 + 1500 * (rq - 1)) : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
+    if (xlQty > 0 && !body.pickup) PRODUCTS.push({ name: "XXXL roll-up delivery — UPS Priority Italy", amount: 9900, quantity: 1 });
     label = PRODUCTS.map(x => x.quantity + "x " + x.name).join("; ").slice(0, 490);
   } else if (body.paper === "bc" && Array.isArray(body.bcs) && body.bcs.length && body.bcs.length <= 2) {
     // Business cards (vip-studio-business-cards.html): Strategic Prices (5515), Soft Touch (5517), Embossed (202); euros VAT included, from api/_pricing-data.js. One or two lines per order. Keep in sync with the page.
