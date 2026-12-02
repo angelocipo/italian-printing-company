@@ -753,3 +753,7 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/vip-studio-luci.html: hero title "Personalized products, made with full attention." on one line (desktop and tablet; wraps naturally on phones)
 - 25 site/vip-studio*.html pages: text corrected to "We recently delivered in Rome, Milan, Florence, Bologna, Genoa, Napoli & beyond straight to your venue, but preferably to your hotel."
 - site/vip-studio-luci.html: warning under the hero text: "Please note: prices shown are current prices and can be subject to changes until November 2027."
+
+## export-2026-12-02l — Luci: summary adds up
+- site/vip-studio-luci.html: in the roll-up card, Subtotal now includes all selected products (so Subtotal + Transport = Total); before it only included roll-ups + XXXL
+- site/vip-studio-luci.html: all products are open and selected by default when the page loads (each can be deselected with the "Selected ✓" button)
