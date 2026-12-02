@@ -287,6 +287,10 @@ module.exports = async (req, res) => {
     if (body.gd && /vip-studio-luci/.test(String(body.page || ""))) {
       PRODUCTS.push({ name: "50 × name cards for Gala Dinner top tables, folded on top, final size A7", amount: 3700, quantity: 1 });
     }
+    if (body.fx && /vip-studio-luci/.test(String(body.page || ""))) {
+      const fxq = Math.max(1, Math.min(20, parseInt(body.fx, 10) || 1));
+      PRODUCTS.push({ name: "Forex print, max panel size 190 × 290 cm", amount: 67539, quantity: fxq });
+    }
     if (body.fb && /vip-studio-luci/.test(String(body.page || ""))) {
       const fbq = Math.max(1, Math.min(50, parseInt(body.fb, 10) || 1));
       PRODUCTS.push({ name: "Foam board 20x20cm", amount: 3800, quantity: fbq });
