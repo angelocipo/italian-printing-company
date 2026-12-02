@@ -770,3 +770,5 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/index.html: the header WhatsApp button ("Get a quote") is a squircle too
 - site/index.html: all rounded corners are squircles (CSS rule on every element with a border-radius, circles excluded)
 - all 72 site/*.html pages: all rounded corners are squircles (one CSS rule per page, circles excluded; each element keeps its own radius)
+- site/index.html + site/img/logo-wpp.webp (new): World Press Photo (WPP) logo added to "Companies we've worked with"
+- site/index.html: on screens 900px and wider the 7 client logos fit on one row (smaller squares when needed)
