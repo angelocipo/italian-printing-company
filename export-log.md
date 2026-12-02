@@ -739,3 +739,17 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02i — Luci: name cards and RESERVED signs
 - site/vip-studio-luci.html: two new optional cards: "Name cards for speakers" (25 x A4 folded name cards, ISSA logo and NAME in caps, open size A3, fold on top, € 50,80) and "RESERVED signs" (25 x A4 folded RESERVED signs for VIPs for front rows in conference, open size A3, fold on top, € 50,80); in the same order and payment
 - api/create-checkout-session.js: both accepted on the luci page only (5080 cents each)
+
+## export-2026-12-02j — Luci: Gala Dinner name cards
+- site/vip-studio-luci.html: new optional card "Gala Dinner name cards" (50 x name cards for Gala Dinner top tables, folded on top, final size A7, € 37,00), in the same order and payment
+- api/create-checkout-session.js: accepted on the luci page only (3700 cents)
+
+## export-2026-12-02k — Luci: hosted buyers and Sponsors Dinner name cards
+- site/vip-studio-luci.html: two new optional cards: "Hosted buyers name cards" (35 x hosted buyers name cards for Meet the Customer Sessions, folded on top, final size A7, € 32,00) and "Sponsors Dinner name cards" (125 x name cards for Sponsors Dinner, folded on top, final size A7, € 61,42), in the same order and payment
+- api/create-checkout-session.js: both accepted on the luci page only (3200 and 6142 cents)
+- site/vip-studio-luci.html: new optional card "Foam board" (Foam board 20x20cm, € 38,00 each, quantity 1-50)
+- api/create-checkout-session.js: foam board accepted on the luci page only (3800 cents x quantity, max 50)
+- site/vip-studio-luci.html: all product cards are open at once (no "Add ..." buttons; the button now reads "Select" / "Selected ✓")
+- site/vip-studio-luci.html: hero title "Personalized products, made with full attention." on one line (desktop and tablet; wraps naturally on phones)
+- 25 site/vip-studio*.html pages: text corrected to "We recently delivered in Rome, Milan, Florence, Bologna, Genoa, Napoli & beyond straight to your venue, but preferably to your hotel."
+- site/vip-studio-luci.html: warning under the hero text: "Please note: prices shown are current prices and can be subject to changes until November 2027."
