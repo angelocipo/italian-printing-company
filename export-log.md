@@ -764,3 +764,9 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/vip-studio-luci.html: roll-up card summary shows only the roll-ups again (Subtotal, Transport, Total of the roll-ups); the order total at the bottom still includes all selected products
 - site/vip-studio-luci.html: radio button removed from the roll-up card (the other product cards keep it)
 - site/vip-studio-luci.html: the number of roll-ups can be typed in the quantity field (0/1 to 50), besides the + and - buttons
+
+## export-2026-12-02m — Index: WhatsApp squircle button
+- site/index.html: first hero button ("Get prices in 2h", WhatsApp green) is now a squircle (rounded square, iOS style) instead of a pill
+- site/index.html: the header WhatsApp button ("Get a quote") is a squircle too
+- site/index.html: all rounded corners are squircles (CSS rule on every element with a border-radius, circles excluded)
+- all 72 site/*.html pages: all rounded corners are squircles (one CSS rule per page, circles excluded; each element keeps its own radius)
