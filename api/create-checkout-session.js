@@ -284,6 +284,19 @@ module.exports = async (req, res) => {
     if (body.rs && /vip-studio-luci/.test(String(body.page || ""))) {
       PRODUCTS.push({ name: "25 × A4 folded RESERVED signs for VIPs for front rows in conference, open size A3, fold on top", amount: 5080, quantity: 1 });
     }
+    if (body.gd && /vip-studio-luci/.test(String(body.page || ""))) {
+      PRODUCTS.push({ name: "50 × name cards for Gala Dinner top tables, folded on top, final size A7", amount: 3700, quantity: 1 });
+    }
+    if (body.fb && /vip-studio-luci/.test(String(body.page || ""))) {
+      const fbq = Math.max(1, Math.min(50, parseInt(body.fb, 10) || 1));
+      PRODUCTS.push({ name: "Foam board 20x20cm", amount: 3800, quantity: fbq });
+    }
+    if (body.sd && /vip-studio-luci/.test(String(body.page || ""))) {
+      PRODUCTS.push({ name: "125 × name cards for Sponsors Dinner, folded on top, final size A7", amount: 6142, quantity: 1 });
+    }
+    if (body.hb && /vip-studio-luci/.test(String(body.page || ""))) {
+      PRODUCTS.push({ name: "35 × hosted buyers name cards for Meet the Customer Sessions, folded on top, final size A7", amount: 3200, quantity: 1 });
+    }
     let xlQty = 0;
     if (body.xl && /vip-studio-(rollup|luci)/.test(String(body.page || ""))) {
       // XXXL roll-up (tipografia.online/prodotto/stampa-roll-up-200-240-200-cm), euros VAT included: with frame, print only (customer changes the banner), print only (we change the banner). Keep in sync with the pages.
