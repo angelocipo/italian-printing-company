@@ -757,3 +757,10 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02l — Luci: summary adds up
 - site/vip-studio-luci.html: in the roll-up card, Subtotal now includes all selected products (so Subtotal + Transport = Total); before it only included roll-ups + XXXL
 - site/vip-studio-luci.html: all products are open and selected by default when the page loads (each can be deselected with the "Selected ✓" button)
+- site/vip-studio-luci.html: new product card "Forex" (print on Forex for signs, signage and displays; max panel 190 x 290 cm; 500 x 150 cm printed in 3 sizes; € 675,39 each = 346 x 1.22 x 1.6, quantity 1-20), selected by default
+- api/create-checkout-session.js: Forex accepted on the luci page only (67539 cents x quantity, max 20)
+- site/vip-studio-luci.html: "Selected ✓" buttons removed (hidden); all products stay open and selected
+- site/vip-studio-luci.html: radio button at the top-left corner of every product card (selected/unselected), replacing the hidden buttons
+- site/vip-studio-luci.html: roll-up card summary shows only the roll-ups again (Subtotal, Transport, Total of the roll-ups); the order total at the bottom still includes all selected products
+- site/vip-studio-luci.html: radio button removed from the roll-up card (the other product cards keep it)
+- site/vip-studio-luci.html: the number of roll-ups can be typed in the quantity field (0/1 to 50), besides the + and - buttons
