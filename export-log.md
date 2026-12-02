@@ -735,3 +735,7 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02h — XXXL roll-up photo on the luci and roll-up pages
 - site/vip-studio-luci.html, site/vip-studio-rollup.html: the XXXL roll-up card shows a photo (240 x 200 cm roll-up in a shop window in Rome)
 - NEW site/img/rollup-xxxl-1.webp (900 x 675, 88 KB)
+
+## export-2026-12-02i — Luci: name cards and RESERVED signs
+- site/vip-studio-luci.html: two new optional cards: "Name cards for speakers" (25 x A4 folded name cards, ISSA logo and NAME in caps, open size A3, fold on top, € 50,80) and "RESERVED signs" (25 x A4 folded RESERVED signs for VIPs for front rows in conference, open size A3, fold on top, € 50,80); in the same order and payment
+- api/create-checkout-session.js: both accepted on the luci page only (5080 cents each)
