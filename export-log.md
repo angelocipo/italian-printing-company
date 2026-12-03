@@ -780,3 +780,20 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/img/wpp-video-1..7.mp4 and .webp posters (new)
 - site/examples.html: title "Work we have delivered." on one line
 - site/examples.html: World Press Photo text now ends "produced and delivered in Rome in November 2023."
+
+## export-2026-12-02o — Luci: black polo shirts, lanyards, delegate badges, backpacks, notepads and pens
+- site/vip-studio-luci.html: new product card "Black polo shirts" (Black polo shirts with two logos, 2 logos 8 x 8 cm left and right on the chest, quantity 200 / 250 / 300 pcs, € 10,77 each, VAT included, no extra shipping), selected by default
+- api/create-checkout-session.js: polo accepted on the luci page only (1077 cents x 200/250/300)
+- site/vip-studio-luci.html + site/img/polo-prince.webp (new): photo added to the black polo shirts card
+- site/vip-studio-luci.html + site/img/lanyard.webp (new): new product card "Lanyards" (Lanyards with ISSA logo and up to 2 x sponsor logos; 200 pcs € 437, 250 pcs € 515, 300 pcs € 587, VAT included), selected by default
+- api/create-checkout-session.js: lanyards accepted on the luci page only (43700 / 51500 / 58700 cents)
+- site/vip-studio-luci.html + api: polo card text now says "2 logos, 8 x 8 cm each, left and right on the chest" (also in the order line and Stripe name); polo photo added
+- site/vip-studio-luci.html: lanyard card and order line show the price each (€ 2,19 / € 2,06 / € 1,96, total divided by quantity)
+- site/vip-studio-luci.html: new product card "Delegate badges" (size 9x14cm, with lanyard, double sided full colour, no plastic badge holder; 200 pcs € 131, 250 pcs € 158, 300 pcs € 186,50, VAT included, price each shown), selected by default
+- api/create-checkout-session.js: delegate badges accepted on the luci page only (13100 / 15800 / 18650 cents)
+- site/vip-studio-luci.html + site/img/backpack-1..4.webp (new): new product card "Backpacks" (backpacks for laptop 12", print size 10x12cm, bag size one size adult 31/16/43 cm; 200 / 250 / 300 pcs, € 12,50 each, VAT included), with 4 photos, selected by default
+- api/create-checkout-session.js: backpacks accepted on the luci page only (1250 cents x 200/250/300)
+- site/vip-studio-luci.html + site/img/notepad.webp (new): new product card "Notepads" (500 x Notepads A5, 50 sheets, € 499,00, VAT included), selected by default
+- api/create-checkout-session.js: notepads accepted on the luci page only (49900 cents)
+- site/vip-studio-luci.html + site/img/pens.webp (new): new product card "Pens" (500 x Pens, € 493,00, VAT included), selected by default
+- api/create-checkout-session.js: pens accepted on the luci page only (49300 cents)
