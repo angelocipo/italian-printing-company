@@ -287,6 +287,30 @@ module.exports = async (req, res) => {
     if (body.gd && /vip-studio-luci/.test(String(body.page || ""))) {
       PRODUCTS.push({ name: "50 × name cards for Gala Dinner top tables, folded on top, final size A7", amount: 3700, quantity: 1 });
     }
+    if (body.pn && /vip-studio-luci/.test(String(body.page || ""))) {
+      PRODUCTS.push({ name: "500 × Pens", amount: 49300, quantity: 1 });
+    }
+    if (body.np && /vip-studio-luci/.test(String(body.page || ""))) {
+      PRODUCTS.push({ name: "500 × Notepads A5, 50 sheets", amount: 49900, quantity: 1 });
+    }
+    if (body.bp && /vip-studio-luci/.test(String(body.page || ""))) {
+      const bpq = parseInt(body.bp, 10);
+      if ([200, 250, 300].indexOf(bpq) !== -1) PRODUCTS.push({ name: 'Backpacks for laptop 12", print size 10x12cm, bag size one size adult 31/16/43 cm', amount: 1250, quantity: bpq });
+    }
+    if (body.db && /vip-studio-luci/.test(String(body.page || ""))) {
+      const DBT = { 200: 13100, 250: 15800, 300: 18650 };
+      const dbq = parseInt(body.db, 10);
+      if (DBT[dbq]) PRODUCTS.push({ name: dbq + " × Delegate badges, size 9x14cm, with lanyard, double sided full colour, no plastic badge holder", amount: DBT[dbq], quantity: 1 });
+    }
+    if (body.ly && /vip-studio-luci/.test(String(body.page || ""))) {
+      const LYT = { 200: 43700, 250: 51500, 300: 58700 };
+      const lyq = parseInt(body.ly, 10);
+      if (LYT[lyq]) PRODUCTS.push({ name: lyq + " × Lanyards with ISSA logo and up to 2 × sponsor logos", amount: LYT[lyq], quantity: 1 });
+    }
+    if (body.pl && /vip-studio-luci/.test(String(body.page || ""))) {
+      const plq = parseInt(body.pl, 10);
+      if ([200, 250, 300].indexOf(plq) !== -1) PRODUCTS.push({ name: "Black polo shirts with two logos, 8 × 8 cm, left and right on the chest", amount: 1077, quantity: plq });
+    }
     if (body.fx && /vip-studio-luci/.test(String(body.page || ""))) {
       const fxq = Math.max(1, Math.min(20, parseInt(body.fx, 10) || 1));
       PRODUCTS.push({ name: "Forex print, max panel size 190 × 290 cm", amount: 67539, quantity: fxq });
