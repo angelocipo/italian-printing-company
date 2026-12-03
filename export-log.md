@@ -797,3 +797,7 @@ Quote PDF: QR code back, placed under the URL (left).
 - api/create-checkout-session.js: notepads accepted on the luci page only (49900 cents)
 - site/vip-studio-luci.html + site/img/pens.webp (new): new product card "Pens" (500 x Pens, € 493,00, VAT included), selected by default
 - api/create-checkout-session.js: pens accepted on the luci page only (49300 cents)
+
+## export-2026-12-02p — Examples: T-shirts delivered to the Vatican
+- site/examples.html: new row "T-shirts delivered to the Vatican" after World Press Photo, with 4 photos (1 of the 3 identical photos of the folded t-shirts was used)
+- site/img/vatican-1..4.webp (new)
