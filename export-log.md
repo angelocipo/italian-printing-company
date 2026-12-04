@@ -845,3 +845,10 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zb — Luci: no product selected by default
 - site/vip-studio-luci.html: the 18 optional products are no longer selected on load (cards stay open, the radio selects them); the roll-up stays at 1
+
+## export-2026-12-02zc — Luci: rollup price text
+- site/vip-studio-luci.html: price notice now reads "Rollups: € 70 each up to 10, from 11 and more € 60 each, 21 or more € 50 each. No more tiers. Rollup delivery € 20 + € 15 per extra roll-up, € 10 each from 10 pcs, maximum € 120." (calculation unchanged)
+
+## export-2026-12-02zd — Luci: rollup single price per order size
+- site/vip-studio-luci.html: no more marginal tiers; 1-10 rollups all at € 70, 11-20 all at € 60, 21+ all at € 50 (e.g. 11 = € 660, 21 = € 1.050); delivery unchanged
+- api/create-checkout-session.js: same rule on the luci page (one Stripe line, quantity x 70/60/50)
