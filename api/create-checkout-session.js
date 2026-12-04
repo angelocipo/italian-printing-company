@@ -250,8 +250,8 @@ module.exports = async (req, res) => {
       if (r.tiers && !tier) return res.status(400).json({ error: "Please choose a quantity for " + r.name.split(" — ")[0] + "." });
       const tierAmt = tier ? (tier.a != null && !noDl && dl && Date.now() >= dl ? tier.a : tier.p) : amount;
       if (k === "roll" && /vip-studio-luci/.test(String(body.page || ""))) {
-        // Luci: volume pricing, marginal: units 1-10 at 70, 11-20 at 60, 21+ at 50 (euros, VAT included). Keep in sync with the page.
-        [[10, 7000, ""], [20, 6000, " (units 11–20)"], [Infinity, 5000, " (units 21+)"]].reduce((lo, t) => { const n = Math.max(0, Math.min(q, t[0]) - lo); if (n) PRODUCTS.push({ name: r.name + t[2], amount: t[1], quantity: n }); return t[0]; }, 0);
+        // Luci: volume pricing, all units at the same price: 1-10 at 70, 11-20 at 60, 21+ at 50 (euros, VAT included). Keep in sync with the page.
+        PRODUCTS.push({ name: r.name + (q > 20 ? " (21+ units, 50 each)" : q > 10 ? " (11-20 units, 60 each)" : ""), amount: q > 20 ? 5000 : q > 10 ? 6000 : 7000, quantity: q });
         continue;
       }
       PRODUCTS.push({ name: tier ? tier.name : r.name, amount: tierAmt, quantity: q });
@@ -306,6 +306,10 @@ module.exports = async (req, res) => {
       const LYT = { 200: 43700, 250: 51500, 300: 58700 };
       const lyq = parseInt(body.ly, 10);
       if (LYT[lyq]) PRODUCTS.push({ name: lyq + " × Lanyards with ISSA logo and up to 2 × sponsor logos", amount: LYT[lyq], quantity: 1 });
+    }
+    if (body.pg && /vip-studio-luci/.test(String(body.page || ""))) {
+      const pgq = parseInt(body.pg, 10);
+      if ([200, 250, 300].indexOf(pgq) !== -1) PRODUCTS.push({ name: "Black polo shirts Pegasus with two logos, 8 × 8 cm, left and right on the chest", amount: 912, quantity: pgq });
     }
     if (body.pl && /vip-studio-luci/.test(String(body.page || ""))) {
       const plq = parseInt(body.pl, 10);
