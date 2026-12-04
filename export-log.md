@@ -801,3 +801,33 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02p — Examples: T-shirts delivered to the Vatican
 - site/examples.html: new row "T-shirts delivered to the Vatican" after World Press Photo, with 4 photos (1 of the 3 identical photos of the folded t-shirts was used)
 - site/img/vatican-1..4.webp (new)
+
+## export-2026-12-02q — Luci: Forex slides + invoice check
+- site/vip-studio-luci.html: new product card "Forex slides" (thickness 5 mm or 10 mm, width and height in cm, max 190 x 290 cm, minimum billed 1 square meter, quantity 1-20), selected by default. Price = (cost per m2 x billed m2 x quantity + 12 shipping) x 1,22 x 1,6, cost per m2 = 30 (5 mm) / 48 (10 mm); e.g. 1 m2 10 mm = € 117,12, 1 m2 5 mm = € 81,98; shipping charged once, included
+- api/create-checkout-session.js: Forex slides accepted on the luci page only, recomputed server side (rounded to the cent, size and quantity limits checked)
+- lib/fattura-order.js: warning in the order mail when the Italian customer's codice fiscale / P.IVA is missing or invalid
+
+## export-2026-12-02r — Luci: Forex slides image
+- site/vip-studio-luci.html + site/img/forex-slides.webp (new): image added to the Forex slides card
+
+## export-2026-12-02s — Luci: Forex slides fields on one line
+- site/vip-studio-luci.html: Thickness, Width, Height and Quantity of the Forex slides card are now on one line (2 x 2 on phones)
+
+## export-2026-12-02t — Luci: image on Forex and Foam board cards
+- site/vip-studio-luci.html: the same image (img/forex-slides.webp, already in export 02r) added to the Forex card and the Foam board card
+
+## export-2026-12-02u — Luci: foam board title
+- site/vip-studio-luci.html: card title "Foam board" changed to "Foam board 20x20cm"
+
+## export-2026-12-02v — Luci: Forex title
+- site/vip-studio-luci.html: card title "Forex" changed to "Forex Size 500 × 150 cm"
+
+## export-2026-12-02w — Luci: "Forex slides" renamed "Forex custom size"
+- site/vip-studio-luci.html: card title, image alt text and order line renamed "Forex custom size"
+- api/create-checkout-session.js: Stripe line name renamed "Forex custom size ..."
+
+## export-2026-12-02x — Luci: polo logos text
+- site/vip-studio-luci.html: polo card "Logos:" now reads "2 logos (full colour), 8 × 8 cm each, left and right on the chest"
+
+## export-2026-12-02-all — consolidated
+- All files from exports 02l to 02x in one zip (latest version of each file): 72 pages, examples, luci, api, lib, images, log
