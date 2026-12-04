@@ -852,3 +852,7 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02zd — Luci: rollup single price per order size
 - site/vip-studio-luci.html: no more marginal tiers; 1-10 rollups all at € 70, 11-20 all at € 60, 21+ all at € 50 (e.g. 11 = € 660, 21 = € 1.050); delivery unchanged
 - api/create-checkout-session.js: same rule on the luci page (one Stripe line, quantity x 70/60/50)
+
+## export-2026-12-02ze — Luci: name cards for speakers
+- site/vip-studio-luci.html: "Name cards for speakers" size now "Open size A4, fold on top, closed A5", price € 36 (was A3 and € 50,80); order line updated
+- api/create-checkout-session.js: speaker name cards 3600 cents, same text (the RESERVED signs stay € 50,80)
