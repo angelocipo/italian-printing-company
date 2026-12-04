@@ -278,8 +278,8 @@ module.exports = async (req, res) => {
       PRODUCTS.push(bd.line); bdLabel = bd.label;
     }
     if (body.nc && /vip-studio-luci/.test(String(body.page || ""))) {
-      // 25 folded name cards for speakers (ISSA), € 50,80 VAT included. Keep in sync with vip-studio-luci.html
-      PRODUCTS.push({ name: "25 × A4 folded name cards for speakers, including ISSA logo and NAME in caps, open size A3, fold on top", amount: 5080, quantity: 1 });
+      // 25 folded name cards for speakers (ISSA), € 36 VAT included. Keep in sync with vip-studio-luci.html
+      PRODUCTS.push({ name: "25 × A4 folded name cards for speakers, including ISSA logo and NAME in caps, open size A4, fold on top, closed A5", amount: 3600, quantity: 1 });
     }
     if (body.rs && /vip-studio-luci/.test(String(body.page || ""))) {
       PRODUCTS.push({ name: "25 × A4 folded RESERVED signs for VIPs for front rows in conference, open size A3, fold on top", amount: 5080, quantity: 1 });
