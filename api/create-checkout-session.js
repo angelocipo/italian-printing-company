@@ -311,6 +311,16 @@ module.exports = async (req, res) => {
       const plq = parseInt(body.pl, 10);
       if ([200, 250, 300].indexOf(plq) !== -1) PRODUCTS.push({ name: "Black polo shirts with two logos, 8 × 8 cm, left and right on the chest", amount: 1077, quantity: plq });
     }
+    if (body.fp && typeof body.fp === "object" && /vip-studio-luci/.test(String(body.page || ""))) {
+      const fpn = Math.max(1, Math.min(20, parseInt(body.fp.n, 10) || 1));
+      const fpt = parseInt(body.fp.t, 10) === 5 ? 5 : 10;
+      let fpw = Math.max(1, Math.min(290, Math.round(Number(body.fp.w) || 0)));
+      let fph = Math.max(1, Math.min(290, Math.round(Number(body.fp.h) || 0)));
+      if (Math.min(fpw, fph) > 190 || Number(body.fp.w) < 1 || Number(body.fp.h) < 1) return res.status(400).json({ error: "Forex custom size: maximum size is 190 x 290 cm" });
+      const fpa = Math.max(1, (fpw * fph) / 10000);
+      const fpCents = Math.round(((fpt === 5 ? 30 : 48) * fpa * fpn + 12) * 1.952 * 100);
+      PRODUCTS.push({ name: "Forex custom size " + fpt + " mm, " + fpw + " x " + fph + " cm, " + fpn + " pc (billed " + fpa.toFixed(2) + " m2 each), shipping included", amount: fpCents, quantity: 1 });
+    }
     if (body.fx && /vip-studio-luci/.test(String(body.page || ""))) {
       const fxq = Math.max(1, Math.min(20, parseInt(body.fx, 10) || 1));
       PRODUCTS.push({ name: "Forex print, max panel size 190 × 290 cm", amount: 67539, quantity: fxq });
