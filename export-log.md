@@ -831,3 +831,14 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02-all — consolidated
 - All files from exports 02l to 02x in one zip (latest version of each file): 72 pages, examples, luci, api, lib, images, log
+
+## export-2026-12-02y — Luci: polo title
+- site/vip-studio-luci.html: card title "Black polo shirts" changed to "Black polo shirts Prince"
+
+## export-2026-12-02z — Luci: Black polo shirts Pegasus
+- site/vip-studio-luci.html: new product card "Black polo shirts Pegasus" (copy of the Prince card, 2 logos full colour 8 x 8 cm, 200 / 250 / 300 pcs, € 9,12 each, VAT included), selected by default; Prince card title is "Black polo shirts Prince"
+- site/img/polo-pegasus.webp (new): photo of the Pegasus polo
+- api/create-checkout-session.js: Pegasus polo accepted on the luci page only (912 cents x 200/250/300)
+
+## export-2026-12-02za — Luci: Pegasus image with colours
+- site/img/polo-pegasus.webp (replaced): image with the colour swatches; site/vip-studio-luci.html: alt text updated
