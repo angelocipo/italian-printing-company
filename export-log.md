@@ -842,3 +842,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02za — Luci: Pegasus image with colours
 - site/img/polo-pegasus.webp (replaced): image with the colour swatches; site/vip-studio-luci.html: alt text updated
+
+## export-2026-12-02zb — Luci: no product selected by default
+- site/vip-studio-luci.html: the 18 optional products are no longer selected on load (cards stay open, the radio selects them); the roll-up stays at 1
