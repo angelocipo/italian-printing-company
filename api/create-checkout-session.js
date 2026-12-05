@@ -249,7 +249,7 @@ module.exports = async (req, res) => {
       const tier = r.tiers ? (r.tiers.find(t => t.q === parseInt((body.tiers || {})[k], 10)) || null) : null;
       if (r.tiers && !tier) return res.status(400).json({ error: "Please choose a quantity for " + r.name.split(" — ")[0] + "." });
       const tierAmt = tier ? (tier.a != null && !noDl && dl && Date.now() >= dl ? tier.a : tier.p) : amount;
-      if (k === "roll" && /vip-studio-luci/.test(String(body.page || ""))) {
+      if (k === "roll" && /vip-studio-(rollup|luci)/.test(String(body.page || ""))) {
         // Luci: volume pricing, all units at the same price: 1-10 at 70, 11-20 at 60, 21+ at 50 (euros, VAT included). Keep in sync with the page.
         PRODUCTS.push({ name: r.name + (q > 20 ? " (21+ units, 50 each)" : q > 10 ? " (11-20 units, 60 each)" : ""), amount: q > 20 ? 5000 : q > 10 ? 6000 : 7000, quantity: q });
         continue;
@@ -358,7 +358,7 @@ module.exports = async (req, res) => {
     }
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     const rq = Math.max(0, Math.min(RANA.roll.max, parseInt(body.items.roll, 10) || 0));
-    if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-luci/.test(String(body.page || "")) ? Math.min(12000, rq >= 10 ? 1000 * rq : 2000 + 1500 * (rq - 1)) : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
+    if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-(rollup|luci)/.test(String(body.page || "")) ? Math.min(12000, rq >= 10 ? 1000 * rq : 2000 + 1500 * (rq - 1)) : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
     if (xlQty > 0 && !body.pickup) PRODUCTS.push({ name: "XXXL roll-up delivery — UPS Priority Italy", amount: 9900, quantity: 1 });
     label = PRODUCTS.map(x => x.quantity + "x " + x.name).join("; ").slice(0, 490);
   } else if (body.paper === "bc" && Array.isArray(body.bcs) && body.bcs.length && body.bcs.length <= 2) {
