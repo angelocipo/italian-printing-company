@@ -856,3 +856,6 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02ze — Luci: name cards for speakers
 - site/vip-studio-luci.html: "Name cards for speakers" size now "Open size A4, fold on top, closed A5", price € 36 (was A3 and € 50,80); order line updated
 - api/create-checkout-session.js: speaker name cards 3600 cents, same text (the RESERVED signs stay € 50,80)
+
+## export-2026-12-02zf — Header button: WhatsApp icon only
+- 66 pages (all pages with the green header button): "Get a quote" text removed, the button is now the WhatsApp logo only, 34 x 34 px squircle, padding fixed (it no longer wraps on phones)
