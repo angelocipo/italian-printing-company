@@ -859,3 +859,7 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zf — Header button: WhatsApp icon only
 - 66 pages (all pages with the green header button): "Get a quote" text removed, the button is now the WhatsApp logo only, 34 x 34 px squircle, padding fixed (it no longer wraps on phones)
+
+## export-2026-12-02zg — Rollup page: roll-up and XXXL cards copied from the luci page
+- site/vip-studio-rollup.html: the two roll-up products are now identical to the luci page: roll-up card (editable quantity, price notice, summary with subtotal / transport / total / each) and XXXL roll-up card (radio select). Prices: € 70 each up to 10, 11-20 all € 60, 21+ all € 50; transport € 20 + € 15 per extra roll-up, € 10 each from 10 pcs, maximum € 120; XXXL transport € 99. Uses img/rollup-print-1.webp (already on the site)
+- api/create-checkout-session.js: the volume prices and the transport rule now apply to the rollup page as well as the luci page
