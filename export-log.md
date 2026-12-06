@@ -865,4 +865,4 @@ Quote PDF: QR code back, placed under the URL (left).
 - api/create-checkout-session.js: the volume prices and the transport rule now apply to the rollup page as well as the luci page
 
 ## export-2026-12-02zh — Home: backdrop video as large as the magazine video on phones
-- site/index.html: on phones (up to 480 px wide) the backdrop video now fills its frame (object-fit cover) so it is as large as the magazines video; the frame size is unchanged
+- site/index.html: on phones (up to 480 px wide) the backdrop video now uses the full width of its frame and its full height (9:16, no cropping, no side bars), so it is as large as the magazines video
