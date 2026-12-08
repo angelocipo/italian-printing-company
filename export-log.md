@@ -892,3 +892,6 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02zo — Flyers: delivery date everywhere, Night Shift "90% certain"
 - site/vip-studio-flyers.html: Night Shift delivery date is shown with "(90% certain)" on the page, in the customer email, in our order email, in the quote PDF; the expected delivery date is now also printed in the quote PDF (Delivery column), on the "Your order is with us" confirmation, and in the invoice-details email we receive after payment
 - api/create-checkout-session.js: the payment record (Stripe metadata "delivery") now carries the expected delivery text for flyers orders
+
+## export-2026-12-02zp — Flyers: A5 card product name
+- site/vip-studio-flyers.html: in the A5 card the Product line now reads "A5 flyers" (A4 card now "A4 flyers"; the separate Size line was removed from both cards because the size is in the name
