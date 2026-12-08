@@ -895,3 +895,8 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zp — Flyers: A5 card product name
 - site/vip-studio-flyers.html: in the A5 card the Product line now reads "A5 flyers" (A4 card now "A4 flyers"; the separate Size line was removed from both cards because the size is in the name
+
+## export-2026-12-02zq — Flyers links to the new Flyers page
+- site/index.html: new "Flyers" button next to "Roll-ups" in "Get prices in two hours"; the "Flyers & invitations →" card now opens vip-studio-flyers.html
+- site/brochure-printing-italy.html, business-cards-printing-italy.html, magazine-printing-italy.html, poster-printing-italy.html, print-shop-rome.html, print-vendor-italy.html, sticker-printing-italy.html: every link to flyer-printing-italy.html now opens vip-studio-flyers.html
+- not changed: the "What do you need us to print?" selector buttons in the quote form (they pick products, not links) and "Flyers & folded brochures →" on print-on-demand-italy.html (points to the brochures page)
