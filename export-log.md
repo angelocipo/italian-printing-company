@@ -900,3 +900,6 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/index.html: new "Flyers" button next to "Roll-ups" in "Get prices in two hours"; the "Flyers & invitations →" card now opens vip-studio-flyers.html
 - site/brochure-printing-italy.html, business-cards-printing-italy.html, magazine-printing-italy.html, poster-printing-italy.html, print-shop-rome.html, print-vendor-italy.html, sticker-printing-italy.html: every link to flyer-printing-italy.html now opens vip-studio-flyers.html
 - not changed: the "What do you need us to print?" selector buttons in the quote form (they pick products, not links) and "Flyers & folded brochures →" on print-on-demand-italy.html (points to the brochures page)
+
+## export-2026-12-02zr — All pill shapes now squircles like the Rome field
+- 70 pages: every fully-rounded pill (border-radius 980px / 999px) is now 14px, the same rounded-square shape as the "Rome" field (buttons, tags, price pills, cookie buttons in page styles); circles (50%) unchanged
