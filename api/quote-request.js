@@ -45,6 +45,8 @@ function spamReason(b) {
   if (text.split(/\s+/).some(w => /^[A-Za-z]{12,}$/.test(w) && (w.match(/[a-z][A-Z]/g) || []).length >= 4)) return "random mixed-case token";
   // dotted throw-away gmail addresses like aso.j.i.da.ni.3.96@gmail.com
   if (((String(b.email || b._replyto || "").split("@")[0].match(/\./g)) || []).length >= 5) return "dotted email";
+  // job / career requests (people asking for work, not asking for a quote). Phrases only, so a normal "print job" or "the job is urgent" is NOT blocked.
+  if (/(job (application|opening|offer|vacanc|seeker|position|inquiry|enquiry)|(looking|searching|seeking|applying) for (a |an |any )?(job|work|employment|position|internship|vacanc)|apply for (a |the )?(job|position|vacanc|internship)|vacanc(y|ies)|we are hiring|are you hiring|\bhiring\b|career opportunit|start my career|internship|resume|curriculum vitae|\bcv\b|work (for|with) you|work at your|employment|cerco lavoro|cerchiamo personale|offerta di lavoro|offerte di lavoro|candidatura|lavorare (con|per) voi|posizione aperta|tirocinio|assunzion)/i.test(text)) return "job request";
   if (/(casino|1xbet|viagra|crypto|bitcoin|forex|seo service|backlink|промокод|loan offer|pakistan)/i.test(text)) return "spam keyword";
   return "";
 }
