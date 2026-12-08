@@ -45,7 +45,7 @@ function spamReason(b) {
   if (text.split(/\s+/).some(w => /^[A-Za-z]{12,}$/.test(w) && (w.match(/[a-z][A-Z]/g) || []).length >= 4)) return "random mixed-case token";
   // dotted throw-away gmail addresses like aso.j.i.da.ni.3.96@gmail.com
   if (((String(b.email || b._replyto || "").split("@")[0].match(/\./g)) || []).length >= 5) return "dotted email";
-  if (/(casino|1xbet|viagra|crypto|bitcoin|forex|seo service|backlink|промокод|loan offer)/i.test(text)) return "spam keyword";
+  if (/(casino|1xbet|viagra|crypto|bitcoin|forex|seo service|backlink|промокод|loan offer|pakistan)/i.test(text)) return "spam keyword";
   return "";
 }
 
