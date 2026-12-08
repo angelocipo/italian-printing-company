@@ -918,3 +918,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zw — Quote form: word "Pakistan" blocked
 - api/quote-request.js: "pakistan" added to the spam keyword list (any case, anywhere in the form text); such requests are dropped silently and stay readable in the Vercel runtime logs
+
+## export-2026-12-02zx — Quote form: job / work requests blocked
+- api/quote-request.js: requests that ask for a job (job opening/application, "looking for a job", vacancy, hiring, CV, resume, internship, "cerco lavoro", "offerta di lavoro", "candidatura", assunzioni…) are dropped silently like spam and stay readable in the Vercel runtime logs ("Spam dropped (job request)"). Normal wording such as "print job" or "career fair banner" is not blocked
