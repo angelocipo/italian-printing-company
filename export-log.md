@@ -888,3 +888,7 @@ Quote PDF: QR code back, placed under the URL (left).
 - site/vip-studio-a4-flyers.html — now only a redirect to vip-studio-flyers.html (keeps old links working, keeps query string)
 - site/vip-studio-taylor.html — redirect now points to vip-studio-flyers.html
 - api/create-checkout-session.js — comment only
+
+## export-2026-12-02zo — Flyers: delivery date everywhere, Night Shift "90% certain"
+- site/vip-studio-flyers.html: Night Shift delivery date is shown with "(90% certain)" on the page, in the customer email, in our order email, in the quote PDF; the expected delivery date is now also printed in the quote PDF (Delivery column), on the "Your order is with us" confirmation, and in the invoice-details email we receive after payment
+- api/create-checkout-session.js: the payment record (Stripe metadata "delivery") now carries the expected delivery text for flyers orders
