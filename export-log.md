@@ -903,3 +903,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zr — All pill shapes now squircles like the Rome field
 - 70 pages: every fully-rounded pill (border-radius 980px / 999px) is now 14px, the same rounded-square shape as the "Rome" field (buttons, tags, price pills, cookie buttons in page styles); circles (50%) unchanged
+
+## export-2026-12-02zs — Home: green text instead of green boxes
+- site/index.html: "Contact our Dutch-Italian team…" is now green text (#25D366, WhatsApp green) without the green background boxes
