@@ -387,14 +387,24 @@ module.exports = async (req, res) => {
     PRODUCTS = [bd.line];
     label = bd.label;
   } else if (body.paper === "a4f") {
-    // A4 flyers (vip-studio-a4-flyers.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents. Rolling 09:00 cut-off, never closes. Keep in sync with the page.
+    // Flyers A5 + A4 (vip-studio-flyers.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents. Rolling 09:00 cut-off, never closes. Keep in sync with the page.
     const A4F = { "130": { std: [5589, 7644, 9046, 11062], ft: [11244, 13301, 14701, 16717], ns: [14937, 16994, 18394, 20986] }, "170": { std: [7371, 9475, 11320, 14800], ft: [13026, 15130, 16975, 20455], ns: [16719, 18823, 20668, 24726] }, "250": { std: [5684, 9990, 12221, 15975], ft: [11341, 15645, 17876, 21630], ns: [15034, 19338, 21570, 25901] } };
     const QS = [100, 250, 500, 1000], SN = { std: "Standard, production 4–6 working days", ft: "Fast Track, production 2 working days", ns: "Night Shift, production 1 working day" };
-    const w = String(body.w), sp = String(body.s), qi = QS.indexOf(parseInt(body.q, 10));
-    if (!A4F[w] || !A4F[w][sp] || qi < 0) return res.status(400).json({ error: "Please choose quantity, paper and speed." });
-    const qn = String(QS[qi]).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    PRODUCTS = [{ name: qn + " flyers — A4, " + w + "gsm glossy paper, double sided full color, " + SN[sp], amount: A4F[w][sp][qi], quantity: 1 }];
-    label = qn + " A4 flyers, " + w + "gsm glossy, " + SN[sp].split(",")[0];
+    // A5 (130gsm only): Flyeralarm net 20.88/26.32/30.25/35.76 (std), 49.85/55.29/59.22/64.73 (ft), 68.77/74.21/78.14/86.61 (ns) × 1.6 × 1.22. Either or both sizes can be ordered. Keep in sync with the page.
+    const A5F = {"130": {std: [4076, 5138, 5905, 6980, 10474, 15077, 23200, 27472, 38827], ft: [9731, 10793, 11560, 12635, 16245, 20847, 32895, 37168, 52446], ns: [13424, 14486, 15253, 16906, 21093, 26272, 38550, 43399, 58909]}, "170": {std: [5347, 5762, 6768, 8745, 14226, 21759, 30344, 37578, 53795], ft: [11001, 11417, 12423, 14402, 19996, 27531, 40039, 47274, 67414], ns: [14695, 15110, 16116, 18671, null, null, null, null, null]}, "250": {std: [4318, 5958, 7121, 9161, 14892, 26571, 36239, 43619, 63241], ft: [9975, 11612, 12776, 14816, 20664, 36264, 45934, 57237, 80784], ns: [13668, 15306, 16469, 19087, 25511, 41919, 51589, 63700, 87477]}};
+    const QS5 = [100, 250, 500, 1000, 2500, 5000, 7500, 10000, 15000];
+    PRODUCTS = []; const lab = [];
+    for (const [sz, kw, kq, ks] of [["A5", "w5", "q5", "s5"], ["A4", "w", "q", "s"]]) {
+      if (body[kq] == null && body[kw] == null && body[ks] == null) continue;
+      const w = String(body[kw]), sp = String(body[ks]), qi = (sz === "A5" ? QS5 : QS).indexOf(parseInt(body[kq], 10));
+      const TB = sz === "A5" ? A5F : A4F;
+      if (!TB[w] || !TB[w][sp] || qi < 0 || TB[w][sp][qi] == null) return res.status(400).json({ error: "Please choose quantity, paper and speed." });
+      const qn = String((sz === "A5" ? QS5 : QS)[qi]).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      PRODUCTS.push({ name: qn + " flyers — " + sz + ", " + w + "gsm glossy paper, double sided full color, " + SN[sp], amount: TB[w][sp][qi], quantity: 1 });
+      lab.push(qn + " " + sz + " flyers, " + w + "gsm glossy, " + SN[sp].split(",")[0]);
+    }
+    if (!PRODUCTS.length) return res.status(400).json({ error: "Please choose quantity, paper and speed." });
+    label = lab.join("; ");
   } else {
     const paper = PAPERS[body.paper] || (/^ms[0-9]$/.test(body.paper) ? PAPERS.am8 : PAPERS["170"]);
     if (paper.closes && Date.now() >= paper.closes) return res.status(410).json({ error: "This offer has ended. Contact us for a new quote." });
