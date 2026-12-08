@@ -915,3 +915,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zv — Reviews page: own heading removed
 - site/printing-services-in-italy-italian-real-reviews.html: the "Real reviews / Loved by event teams around the world / Unedited messages…" heading block is removed, because the embedded reviews site already has its own heading; the embedded reviews now start right under the top bar
+
+## export-2026-12-02zw — Quote form: word "Pakistan" blocked
+- api/quote-request.js: "pakistan" added to the spam keyword list (any case, anywhere in the form text); such requests are dropped silently and stay readable in the Vercel runtime logs
