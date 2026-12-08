@@ -37,7 +37,7 @@ function spamReason(b) {
   const t = parseInt(b._t, 10);
   if (!(t >= 3)) return isNaN(t) ? "no page timer" : "sent in " + t + "s";   // real visitors need more than 3 seconds; bots post directly
   const text = Object.keys(b).filter(k => k[0] !== "_" && k !== "email").map(k => String(b[k] || "")).join("\n");
-  if (/[\u0400-\u04FF\u4E00-\u9FFF\u0600-\u06FF]/.test(text)) return "cyrillic/cjk/arabic text";
+  if (/[Ѐ-ӿ一-鿿؀-ۿ]/.test(text)) return "cyrillic/cjk/arabic text";
   if (/<a\s|\[url|\[link/i.test(text)) return "html/bbcode link";
   if ((text.match(/https?:\/\/|www\./gi) || []).length >= 2) return "multiple links";
   if (/(^|\s)(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{14,}(\s|$)/.test(text)) return "random token";
@@ -88,7 +88,12 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ from: FROM, to: [TO], reply_to: email, subject, html: html(d) })
     });
     if (r.ok) return done(req, res, 200, true);
-    console.error("Resend error:", r.status, await r.text());
+    const txt = await r.text();
+    // 409 "invalid_idempotent_request": the same request (same email + same content) was already sent in the last 24 hours,
+    // but this copy has a different reference number and time, so Resend refuses it. The first copy is already delivered:
+    // treat it as a duplicate (sent), do NOT forward it to FormSubmit and do NOT show an error.
+    if (r.status === 409 && /idempotent/i.test(txt)) { console.log("Duplicate quote request ignored (already sent):", email); return done(req, res, 200, true); }
+    console.error("Resend error:", r.status, txt);
   } catch (e) { console.error("Resend failed:", e); }
   // Fallback: forward to FormSubmit (old route) so the request still arrives
   try {
