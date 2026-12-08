@@ -909,3 +909,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zt — Quote form: duplicate submits no longer cause errors or double emails
 - api/quote-request.js: when Resend answers 409 "invalid_idempotent_request" (same request already sent in the last 24h, with a different reference/time) the copy is now treated as a duplicate: the visitor sees "sent", it is logged, and it is NOT forwarded to FormSubmit (before, every duplicate went to FormSubmit and produced extra emails). Everything else unchanged
+
+## export-2026-12-02zu — Reviews page embeds italianprintingcompanyreviews.com
+- site/printing-services-in-italy-italian-real-reviews.html: the reviews list read from the reviews/ folder is replaced by an embedded view of https://www.italianprintingcompanyreviews.com/ (iframe that grows to the height the reviews site reports, 1800px otherwise) with a "open in a new tab" link; the review-loading script and the "0 client messages" badge are removed; hero, WhatsApp / Back to site buttons and footer unchanged
