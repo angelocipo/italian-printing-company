@@ -456,6 +456,7 @@ module.exports = async (req, res) => {
   if (email) p.append("customer_email", email);
   p.append("metadata[reference]", ref);
   p.append("metadata[paper]", label);
+  if (body.paper === "a4f" && body.eta) p.append("metadata[delivery]", String(body.eta).slice(0, 200));
 
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
