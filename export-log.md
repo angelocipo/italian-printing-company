@@ -866,3 +866,25 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zh — Home: backdrop video as large as the magazine video on phones
 - site/index.html: on phones (up to 480 px wide) the backdrop video now uses the full width of its frame and its full height (9:16, no cropping, no side bars), so it is as large as the magazines video
+
+## export-2026-12-02zi — A4 flyers VIP page: price table on phones
+- site/vip-studio-a4-flyers.html: on phones the 3 speed options (Standard, Fast Track, Night Shift) now sit in 3 equal columns under each paper name (radio above the price), headers and delivery dates aligned, no more overlapping or wrapping
+
+## export-2026-12-02zj — A4 flyers VIP page: name "Flyers"
+- site/vip-studio-a4-flyers.html: product name "A4 flyers" renamed "Flyers" (page title, share title and the Product line); the size line still says A4 (21 × 29.7 cm); file name and web address unchanged
+
+## export-2026-12-02zk
+- vip-studio-a4-flyers.html — Quantity now a dropdown (100 / 250 / 500 / 1.000 flyers); JS reads the select.
+
+## export-2026-12-02zl — Flyers VIP page: no clock, one delivery date, buttons disabled
+- site/vip-studio-a4-flyers.html: red ticking clock removed; the 3 delivery dates replaced by one "Estimated delivery" (follows the selected speed); the 3 buttons (step 2, Pay now, formal quote) disabled and greyed out; the delivery date never breaks across two lines (on narrow phones it sits under the label); "UPS, anywhere in Italy" now sits below the delivery date; the note under it has each sentence on its own line
+
+## export-2026-12-02zm — Flyers VIP page: A5 added above A4
+- site/vip-studio-a4-flyers.html: new "Flyers A5 (14.8 × 21 cm)" card copied from the A4 one and placed first, then A4; each with its own quantity dropdown, paper/speed prices and estimated delivery (A5: 130, 170 and 250gsm glossy (170gsm has no Night Shift above 1.000, shown as — and not selectable), own price table from Flyeralarm net × 1.6 × 1.22, quantities 100, 250, 500, 1.000, 2.500, 5.000, 7.500, 10.000, 15.000); nothing selected by default, click a selected price again to unselect; total = A5 + A4 of what is selected; template link template/a5-14-8x21.pdf; "Order before" text repeated in the A5 card; order texts, quote PDF and payment request carry both sizes
+- api/create-checkout-session.js: "a4f" branch accepts A4 (w,q,s) and/or A5 (w5,q5,s5), A4 from its table, A5 from its own 130gsm table
+
+## export-2026-12-02zn — Flyers page renamed
+- site/vip-studio-flyers.html (NEW name; was vip-studio-a4-flyers.html) — same page, canonical/og:url and payment request page name updated
+- site/vip-studio-a4-flyers.html — now only a redirect to vip-studio-flyers.html (keeps old links working, keeps query string)
+- site/vip-studio-taylor.html — redirect now points to vip-studio-flyers.html
+- api/create-checkout-session.js — comment only
