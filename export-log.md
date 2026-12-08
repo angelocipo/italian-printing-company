@@ -906,3 +906,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zs — Home: green text instead of green boxes
 - site/index.html: "Contact our Dutch-Italian team…" is now green text (#25D366, WhatsApp green) without the green background boxes
+
+## export-2026-12-02zt — Quote form: duplicate submits no longer cause errors or double emails
+- api/quote-request.js: when Resend answers 409 "invalid_idempotent_request" (same request already sent in the last 24h, with a different reference/time) the copy is now treated as a duplicate: the visitor sees "sent", it is logged, and it is NOT forwarded to FormSubmit (before, every duplicate went to FormSubmit and produced extra emails). Everything else unchanged
