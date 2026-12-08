@@ -912,3 +912,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zu — Reviews page embeds italianprintingcompanyreviews.com
 - site/printing-services-in-italy-italian-real-reviews.html: the reviews list read from the reviews/ folder is replaced by an embedded view of https://www.italianprintingcompanyreviews.com/ (iframe that grows to the height the reviews site reports, 1800px otherwise) with a "open in a new tab" link; the review-loading script and the "0 client messages" badge are removed; hero, WhatsApp / Back to site buttons and footer unchanged
+
+## export-2026-12-02zv — Reviews page: own heading removed
+- site/printing-services-in-italy-italian-real-reviews.html: the "Real reviews / Loved by event teams around the world / Unedited messages…" heading block is removed, because the embedded reviews site already has its own heading; the embedded reviews now start right under the top bar
