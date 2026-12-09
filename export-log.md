@@ -921,3 +921,6 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zx — Quote form: job / work requests blocked
 - api/quote-request.js: requests that ask for a job (job opening/application, "looking for a job", vacancy, hiring, CV, resume, internship, "cerco lavoro", "offerta di lavoro", "candidatura", assunzioni…) are dropped silently like spam and stay readable in the Vercel runtime logs ("Spam dropped (job request)"). Normal wording such as "print job" or "career fair banner" is not blocked
+
+## export-2026-12-02zy
+- site/cheap-print-service-italy.html — new section "06 · What cheap really costs" (blog post content: two roll-up cases, rush opinion, who we're for, link to vip-studio-rollup.html)
