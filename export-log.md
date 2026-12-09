@@ -924,3 +924,11 @@ Quote PDF: QR code back, placed under the URL (left).
 
 ## export-2026-12-02zy
 - site/cheap-print-service-italy.html — new section "06 · What cheap really costs" (blog post content: two roll-up cases, rush opinion, who we're for, link to vip-studio-rollup.html)
+
+## export-2026-12-02zz
+- site/vip-studio-flyers.html — A4 prices updated (130/170 gsm) and A4 quantities extended to 100–15.000 (same as A5); 250 gsm only up to 1.000 (no prices yet above)
+- api/create-checkout-session.js — A4F table + QS synced with the page
+
+## export-2026-12-02zza
+- site/vip-studio-flyers.html — minimum 250 flyers (A5 + A4): 100 option removed, 250 preselected
+- api/create-checkout-session.js — rejects flyer quantities below 250
