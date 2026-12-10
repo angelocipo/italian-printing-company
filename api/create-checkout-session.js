@@ -386,6 +386,14 @@ module.exports = async (req, res) => {
     if (bd.err) return res.status(400).json({ error: bd.err });
     PRODUCTS = [bd.line];
     label = bd.label;
+  } else if (body.paper === "photobook") {
+    // Photobook A4 portrait hardcover, 60 or 100 pages in total (vip-studio-photobook.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents, 1–6 copies (60 pages) / 1–7 copies (100 pages). Keep in sync with the page.
+    const PB = {"60": {"std": [6254, 11509, 14035, 16284, 18571, 20961, null], "ft": [11394, 16651, 19174, 21425, 23713, 26102, null]}, "100": {"std": [7312, 14162, 17408, 21191, 24166, 27597, 31244], "ft": [12454, 19303, 22550, 26332, 29305, 32739, 36424]}};
+    const SNPB = { std: "Standard, production 8–11 working days", ft: "Fast Track, production 5–6 working days" };
+    const pq = parseInt(body.q, 10), ps = String(body.s), pw = String(body.w);
+    if (!PB[pw] || !PB[pw][ps] || !(pq >= 1 && pq <= 7) || PB[pw][ps][pq - 1] == null) return res.status(400).json({ error: "Please choose pages, quantity and speed for the photobook." });
+    PRODUCTS = [{ name: pq + (pq === 1 ? " photobook" : " photobooks") + " — A4 portrait hardcover, " + pw + " pages in total (cover 130gsm glossy, matte lamination front, 4/0; inside " + (parseInt(pw, 10) - 4) + " pages 190gsm matte photo paper, 4/4; endpapers 140gsm white offset; glued binding), " + SNPB[ps], amount: PB[pw][ps][pq - 1], quantity: 1 }];
+    label = pq + " photobook" + (pq === 1 ? "" : "s") + ", A4 hardcover " + pw + " pages, " + SNPB[ps].split(",")[0];
   } else if (body.paper === "a4f") {
     // Flyers A5 + A4 (vip-studio-flyers.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents. Rolling 09:00 cut-off, never closes. Keep in sync with the page.
     const A4F = {"130": {"std": [5589, 7644, 9046, 11062, 18089, 29774, 41521, 51308, 73577], "ft": [11244, 13301, 14701, 16717, 23861, 39469, 55140, 64925, 95045], "ns": [14937, 16994, 18394, 20986, 28708, 45124, 61025, 71389, 101969]}, "170": {"std": [7371, 9475, 11320, 14800, 23844, 39819, 57170, 74131, 105976], "ft": [13026, 15130, 16975, 20455, 29614, 49514, 70789, 91674, 131366], "ns": [16719, 18823, 20668, 24726, null, null, null, null, null]}, "250": {"std": [5684, 9990, 12221, 15975, null, null, null, null, null], "ft": [11341, 15645, 17876, 21630, null, null, null, null, null], "ns": [15034, 19338, 21570, 25901, null, null, null, null, null]}};
@@ -456,7 +464,7 @@ module.exports = async (req, res) => {
   if (email) p.append("customer_email", email);
   p.append("metadata[reference]", ref);
   p.append("metadata[paper]", label);
-  if (body.paper === "a4f" && body.eta) p.append("metadata[delivery]", String(body.eta).slice(0, 200));
+  if ((body.paper === "a4f" || body.paper === "photobook") && body.eta) p.append("metadata[delivery]", String(body.eta).slice(0, 200));
 
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
