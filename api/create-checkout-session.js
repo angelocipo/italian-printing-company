@@ -356,6 +356,16 @@ module.exports = async (req, res) => {
       if (!BKT[bq] || !BKT[bq][bs]) return res.status(400).json({ error: "Please choose copies and production time for the book." });
       PRODUCTS.push({ name: bq + " perfect bound books — A4 portrait, cover 250 g matt coated paper with matt lamination on the front, inside 100 pages (104 in total) 130 g matt coated paper, 4/4 colour, " + (bs === "ex" ? "Express, production 3–4 working days" : "Standard, production 6–9 working days") + ", delivery included", amount: BKT[bq][bs], quantity: 1 });
     }
+    if (body.bk && /vip-studio-chirstian/.test(String(body.page || ""))) {
+      // Perfect bound book A4, soft cover 250 g matt + matt lamination front, inside 135 g matt, 4/4 (Flyeralarm PUR brochure): Flyeralarm price excl. VAT x 1.6 x 1.22, cents, delivery included. Keep in sync with vip-studio-chirstian.html
+      const BKC = { "44": { "100": { std: 88931, ex: 99880 }, "150": { std: 109125, ex: 124149 }, "250": { std: 147071, ex: 165891 } }, "60": { "100": { std: 95753, ex: 109443 }, "150": { std: 117397, ex: 133251 }, "250": { std: 160790, ex: 183039 } }, "80": { "100": { std: 102763, ex: 117151 }, "150": { std: 129123, ex: 148204 }, "250": { std: 179055, ex: 205186 } } };
+      const DESIGN = null; // cents; null = not offered yet. Keep in sync with DZP in the page
+      const bp = String(parseInt(body.bk.p, 10)), bq = String(parseInt(body.bk.q, 10)), bs = String(body.bk.s);
+      if (!BKC[bp] || !BKC[bp][bq] || !BKC[bp][bq][bs]) return res.status(400).json({ error: "Please choose pages, copies and production time for the book." });
+      if (body.bk.dz && !DESIGN) return res.status(400).json({ error: "This option is not available yet." });
+      PRODUCTS.push({ name: bq + " perfect bound books — A4 portrait, soft cover, premium matt cover 250 g matt coated paper with matt lamination on the front, inside " + (parseInt(bp, 10) - 4) + " pages (" + bp + " in total including cover) 135 g matt coated paper, 4/4 colour, " + (bs === "ex" ? "Express, production 8–9 working days" : "Standard, production 11–13 working days") + ", delivery included", amount: BKC[bp][bq][bs], quantity: 1 });
+      if (body.bk.dz) PRODUCTS.push({ name: "Complete graphic design and page layout", amount: DESIGN, quantity: 1 });
+    }
     if (!PRODUCTS.length) return res.status(400).json({ error: "No products selected." });
     const rq = Math.max(0, Math.min(RANA.roll.max, parseInt(body.items.roll, 10) || 0));
     if (rq > 0 && !body.pickup) PRODUCTS.push({ name: "Rollup delivery — UPS Priority (" + rq + (rq > 1 ? " rollups" : " rollup") + ")", amount: /vip-studio-(rollup|luci)/.test(String(body.page || "")) ? Math.min(12000, rq >= 10 ? 1000 * rq : 2000 + 1500 * (rq - 1)) : /vip-studio-(serbia|rollup|luci|constanza)/.test(String(body.page || "")) ? 2000 + 1500 * (rq - 1) : 2000, quantity: 1 });
