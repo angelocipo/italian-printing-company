@@ -939,3 +939,10 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02zzc
 - site/vip-studio-photobook.html — NEW VIP page: A4 portrait hardcover photobook, 60 or 100 pages in total, 1–6 / 1–7 copies, Standard (8–11 wd) and Fast Track (5–6 wd); customers send a Canva link (A4) – Canva link field first, file upload second; built on the flyers page; order buttons disabled like the flyers page
 - api/create-checkout-session.js — new `photobook` price list (60 and 100 pages) synced with the page
+
+## export-2026-12-02zzd
+- site/vip-studio-jerome.html — NEW: copy of the VIP flyers page (A5 + A4, 250+ quantities) for Jerome; own URL, noindex; checkout uses the shared flyers price list (paper a4f)
+
+## export-2026-12-02zze
+- site/vip-studio-a6-flyers.html — NEW VIP page (delivery in Italy included; outside Italy e.g. France quoted separately): A6 flyers 130gsm 4/4, 100.000 / 900.000 / 1.800.000; Fast Track and Night Shift only for 100.000; order buttons disabled Standard shows one single delivery date; "when ordered with a print-ready PDF before <date>, 09:00 Rome time…" line added below the UPS line BILINGUAL EN/FR: EN|FR switch in the header (also ?lang=fr, remembers choice, French browsers default to FR), whole page + placeholders + dates + customer confirmation email in French; A4 template block removed; wider price columns
+- api/create-checkout-session.js — new `a6f` price list synced with the page
