@@ -394,6 +394,15 @@ module.exports = async (req, res) => {
     if (!PB[pw] || !PB[pw][ps] || !(pq >= 1 && pq <= 7) || PB[pw][ps][pq - 1] == null) return res.status(400).json({ error: "Please choose pages, quantity and speed for the photobook." });
     PRODUCTS = [{ name: pq + (pq === 1 ? " photobook" : " photobooks") + " — A4 portrait hardcover, " + pw + " pages in total (cover 130gsm glossy, matte lamination front, 4/0; inside " + (parseInt(pw, 10) - 4) + " pages 190gsm matte photo paper, 4/4; endpapers 140gsm white offset; glued binding), " + SNPB[ps], amount: PB[pw][ps][pq - 1], quantity: 1 }];
     label = pq + " photobook" + (pq === 1 ? "" : "s") + ", A4 hardcover " + pw + " pages, " + SNPB[ps].split(",")[0];
+  } else if (body.paper === "a6f") {
+    // A6 flyers 100.000 / 900.000 (500.000+400.000) / 1.800.000 (3×500.000+300.000), 130gsm (vip-studio-a6-flyers.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents. Keep in sync with the page.
+    const A6 = {"130": {"std": [131940, 1117928, 2225212], "ft": [161253, null, null], "ns": [185951, null, null]}};
+    const QS6 = [100000, 900000, 1800000], SN6 = { std: "Standard, production 4–6 working days", ft: "Fast Track, production 2 working days", ns: "Night Shift, production 1 working day" };
+    const w6 = String(body.w), s6 = String(body.s), i6 = QS6.indexOf(parseInt(body.q, 10));
+    if (!A6[w6] || !A6[w6][s6] || i6 < 0 || A6[w6][s6][i6] == null) return res.status(400).json({ error: "Please choose quantity and speed for the flyers." });
+    const n6 = String(QS6[i6]).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    PRODUCTS = [{ name: n6 + " flyers — A6, " + w6 + "gsm glossy paper, double sided full color, " + SN6[s6], amount: A6[w6][s6][i6], quantity: 1 }];
+    label = n6 + " A6 flyers, " + w6 + "gsm glossy, " + SN6[s6].split(",")[0];
   } else if (body.paper === "a4f") {
     // Flyers A5 + A4 (vip-studio-flyers.html): Flyeralarm price IVA escl. × 1.6 × 1.22, cents. Rolling 09:00 cut-off, never closes. Keep in sync with the page.
     const A4F = {"130": {"std": [5589, 7644, 9046, 11062, 18089, 29774, 41521, 51308, 73577], "ft": [11244, 13301, 14701, 16717, 23861, 39469, 55140, 64925, 95045], "ns": [14937, 16994, 18394, 20986, 28708, 45124, 61025, 71389, 101969]}, "170": {"std": [7371, 9475, 11320, 14800, 23844, 39819, 57170, 74131, 105976], "ft": [13026, 15130, 16975, 20455, 29614, 49514, 70789, 91674, 131366], "ns": [16719, 18823, 20668, 24726, null, null, null, null, null]}, "250": {"std": [5684, 9990, 12221, 15975, null, null, null, null, null], "ft": [11341, 15645, 17876, 21630, null, null, null, null, null], "ns": [15034, 19338, 21570, 25901, null, null, null, null, null]}};
@@ -464,7 +473,7 @@ module.exports = async (req, res) => {
   if (email) p.append("customer_email", email);
   p.append("metadata[reference]", ref);
   p.append("metadata[paper]", label);
-  if ((body.paper === "a4f" || body.paper === "photobook") && body.eta) p.append("metadata[delivery]", String(body.eta).slice(0, 200));
+  if ((body.paper === "a4f" || body.paper === "photobook" || body.paper === "a6f") && body.eta) p.append("metadata[delivery]", String(body.eta).slice(0, 200));
 
   try {
     const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {
