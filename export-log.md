@@ -932,3 +932,10 @@ Quote PDF: QR code back, placed under the URL (left).
 ## export-2026-12-02zza
 - site/vip-studio-flyers.html — minimum 250 flyers (A5 + A4): 100 option removed, 250 preselected
 - api/create-checkout-session.js — rejects flyer quantities below 250
+
+## export-2026-12-02zzb
+- site/cheap-print-service-italy.html — section label fix: quote section renumbered "07 · Quote" (two sections were both "06")
+
+## export-2026-12-02zzc
+- site/vip-studio-photobook.html — NEW VIP page: A4 portrait hardcover photobook, 60 or 100 pages in total, 1–6 / 1–7 copies, Standard (8–11 wd) and Fast Track (5–6 wd); customers send a Canva link (A4) – Canva link field first, file upload second; built on the flyers page; order buttons disabled like the flyers page
+- api/create-checkout-session.js — new `photobook` price list (60 and 100 pages) synced with the page
