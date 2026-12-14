@@ -16,7 +16,7 @@ const ROOT = path.join(__dirname, '..');
 const { PAPERS } = require(path.join(ROOT, 'api', 'create-checkout-session.js'));
 const has = (k) => Object.prototype.hasOwnProperty.call(PAPERS, k);
 // Prodotti gestiti con un ramo dedicato nel checkout (listino proprio, non in PAPERS).
-const SPECIAL = new Set(['bc', 'backdrop', 'a4f']);
+const SPECIAL = new Set(['bc', 'backdrop', 'a4f', 'photobook', 'a6f']);
 
 // Legge le dichiarazioni "var X=...;" degli script inline (senza eseguire l'interfaccia).
 function pageVars(html) {
