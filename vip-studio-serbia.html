@@ -271,7 +271,7 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
               <span style="font-size:28px; font-weight:700; letter-spacing:-1px;" data-grand="">€ 90,00</span>
             </div>
             <p style="font-size:13px; color:#86868b; text-align:right; margin-top:4px;">VAT included</p>
-            <button type="submit" style="width:100%; margin-top:22px; background:#0071e3; color:#fff; border:none; font-size:18px; font-weight:500; font-family:inherit; padding:16px; border-radius:14px; cursor:pointer;">Pay now</button>
+            <button type="submit" style="width:100%; margin-top:22px; background:#0071e3; color:#fff; border:none; font-size:18px; font-weight:500; font-family:inherit; padding:16px; border-radius:14px; cursor:pointer;">Order now</button>
             <p style="font-size:13px; color:#86868b; text-align:center; margin-top:12px;">Secure payment with Stripe. Invoice details and artwork right after.</p>
             <div style="display:flex; align-items:center; gap:12px; margin:22px 0 18px;">
               <span style="flex:1; height:1px; background:rgba(0,0,0,0.1);"></span>
@@ -393,7 +393,7 @@ if(q.get('paid')==='1'){}else if(q.get('canceled')==='1')hint.textContent='Payme
 cb.addEventListener('change',function(){show(diffW,!cb.checked);});
 fi.addEventListener('change',function(){fi.previousElementSibling.textContent=fi.files[0]?fi.files[0].name:'Drop it here or choose a file';});
 var v=function(n){var el=f.elements[n];return el&&el.value?el.value:'';};
-var busy=function(on,err){sb.disabled=on;sb.textContent=on?'Sending\u2026':'Pay now';hint.textContent=err||HINT;};
+var busy=function(on,err){sb.disabled=on;sb.textContent=on?'Sending\u2026':'Order now';hint.textContent=err||HINT;};
 var PAYERR='Could not start the payment. Your order was received by email \u2014 we will send you a payment link.';
 function pay0(ref){fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:Q,ref:ref,email:v('email'),page:(location.pathname.split('/').pop()||'vip-studio.html')})}).then(function(r){return r.json();}).then(function(d){if(d&&d.url)location.href=d.url;else busy(false,PAYERR);}).catch(function(){busy(false,PAYERR);});}
 function send(kind){

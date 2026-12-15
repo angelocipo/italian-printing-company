@@ -278,7 +278,7 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
               <span style="font-size:28px; font-weight:700; letter-spacing:-1px;" data-price="">€ 0,50,00</span>
             </div>
             <p style="font-size:13px; color:#86868b; text-align:right; margin-top:4px;">VAT included</p>
-            <button type="submit" style="width:100%; margin-top:22px; background:#0071e3; color:#fff; border:none; font-size:18px; font-weight:500; font-family:inherit; padding:16px; border-radius:14px; cursor:pointer;">Pay now</button>
+            <button type="submit" style="width:100%; margin-top:22px; background:#0071e3; color:#fff; border:none; font-size:18px; font-weight:500; font-family:inherit; padding:16px; border-radius:14px; cursor:pointer;">Order now</button>
             <p style="font-size:13px; color:#86868b; text-align:center; margin-top:12px;">Secure payment with Stripe. Invoice details and artwork right after.</p>
             <div style="display:flex; align-items:center; gap:12px; margin:22px 0 18px;">
               <span style="flex:1; height:1px; background:rgba(0,0,0,0.1);"></span>
@@ -390,7 +390,7 @@ var q=new URLSearchParams(location.search);
 if(q.get('paid')==='1'){try{SAVED=JSON.parse(localStorage.getItem('ipc_vip_paid')||'{}');}catch(e){}REF=q.get('ref')||SAVED.ref||'';SID=q.get('session_id')||'';var sf0=SAVED.ref===REF&&SAVED.f?SAVED.f:{};if (SID && (function(s){var k='ipc_conf_'+s;try{if(localStorage.getItem(k))return false;localStorage.setItem(k,String(Date.now()));}catch(e){}try{var u=new URL(location.href);u.searchParams.delete('session_id');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}return true;})(SID)) fetch('/api/send-confirmation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:SID,page:(location.pathname.split('/').pop()||'vip-studio.html'),f:{hotel:sf0.hotel||'',shipping:sf0.shipping||'',guest:sf0.venue_contact||'',guestPhone:sf0.venue_phone||'',deadline:sf0.deadline||''}})}).catch(function(){try{localStorage.removeItem('ipc_conf_'+SID);}catch(e){}});$('[data-ref]',invW).textContent=REF;show(offW,false);show(formW,false);show(invW,true);window.scrollTo(0,0);}
 else if(q.get('canceled')==='1')hint.textContent='Payment was canceled. Your order was not charged \u2014 you can try again below.';
 fi.addEventListener('change',function(){fi.previousElementSibling.textContent=fi.files[0]?fi.files[0].name:'Drop it here or choose a file';});
-var busy=function(on,err){sb.disabled=on;sb.textContent=on?'Sending\u2026':'Pay now';hint.textContent=err||HINT;};
+var busy=function(on,err){sb.disabled=on;sb.textContent=on?'Sending\u2026':'Order now';hint.textContent=err||HINT;};
 var ibusy=function(on,err){ib.disabled=on;ib.textContent=on?'Sending\u2026':'Send invoice details';ihint.textContent=err||IHINT;};
 var PAYERR='Could not start the payment. Your order was received by email \u2014 we will send you a payment link.';
 var ERR='Something went wrong. Please email info@italianprintingcompany.com \u2014 we will pick it up from there.';

@@ -289,7 +289,7 @@ doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
               <span style="font-size:28px; font-weight:700; letter-spacing:-1px;" data-price="">€ 0,00</span>
             </div>
             <p style="font-size:13px; color:#86868b; text-align:right; margin-top:4px;">VAT included</p>
-            <button type="submit" style="width:100%; margin-top:22px; background:#0071e3; color:#fff; border:none; font-size:18px; font-weight:500; font-family:inherit; padding:16px; border-radius:14px; cursor:pointer;">Pay now</button>
+            <button type="submit" style="width:100%; margin-top:22px; background:#0071e3; color:#fff; border:none; font-size:18px; font-weight:500; font-family:inherit; padding:16px; border-radius:14px; cursor:pointer;">Order now</button>
             <p style="font-size:13px; color:#86868b; text-align:center; margin-top:12px;">Secure payment with Stripe. Invoice details and artwork right after.</p>
             <div style="display:flex; align-items:center; gap:12px; margin:22px 0 18px;">
               <span style="flex:1; height:1px; background:rgba(0,0,0,0.1);"></span>
@@ -405,7 +405,7 @@ var r=mk('VIP-'),d=new FormData(),em=v(of,'email'),ph=v(of,'venue_phone'),T=mone
 d.append('_autoresponse','Thank you for your order.\n\nReference: '+r+'\n\n'+lines(l)+'\n\n'+PU+'\nTotal: '+T+' (VAT included)\n\nPayment is completed securely via Stripe at checkout. Right after payment you fill in your invoice details on the page. We message you when your order is ready for pick up.\n\nItalian Printing Company by Printing Italy di Angelo Cipolla\nVia Lorenzo Bonincontri 26, 00147 Roma RM \u00b7 P.IVA 02452700590');
 d.append('Mobile',ph);d.append('File link',v(of,'filelink')||'\u2014');var fi=$('input[type=file]',of);if(fi.files[0])d.append('attachment',fi.files[0]);
 try{localStorage.setItem(KEY,JSON.stringify({ref:r,f:{email:em,venue_phone:ph},pl:l.map(function(p){return p.id;})}));}catch(x){}
-ob.disabled=true;ob.textContent='Opening secure payment\u2026';var go=false,fail=function(m){ob.disabled=false;ob.textContent='Pay now';hint.textContent=m||'Could not start the payment. Your order was received by email \u2014 we will send you a payment link.';};
+ob.disabled=true;ob.textContent='Opening secure payment\u2026';var go=false,fail=function(m){ob.disabled=false;ob.textContent='Order now';hint.textContent=m||'Could not start the payment. Your order was received by email \u2014 we will send you a payment link.';};
 var pay=function(){if(go)return;go=true;fetch('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pl:l.map(function(p){return p.id;}),ref:r,email:em,page:PAGE,pickup:true})}).then(function(x){return x.json();}).then(function(j){if(j&&j.url)location.href=j.url;else fail(j&&j.error);}).catch(function(){fail();});};
 post(d).then(pay,pay);setTimeout(pay,6000);});
 inv.addEventListener('submit',function(e){e.preventDefault();var l=PR.filter(function(p){return (SV.pl||['pol']).indexOf(p.id)>=0;}),d=new FormData();base(d,REF,'invoice',l);d.append('email',SV.f&&SV.f.email||'');
