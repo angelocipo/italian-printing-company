@@ -6,6 +6,8 @@
   var q = new URLSearchParams(location.search);
   var PAGE = location.pathname.split('/').pop() || 'vip-studio.html';
   var nx = false, clicking = false, timer = null;
+  /* Stripe button temporarily hidden on these pages (only Nexi is offered). To bring Stripe back, set this to /^$/ (matches nothing). */
+  var STRIPE_OFF = /^vip-studio-constanza/.test(PAGE);
 
   function savedFields(ref) {
     var f = {};
@@ -44,10 +46,13 @@
   var nb = sb.cloneNode(false);
   nb.type = 'button'; nb.removeAttribute('id'); nb.removeAttribute('disabled');
   nb.textContent = /commander/i.test(sb.textContent) ? 'Commander avec Nexi' : 'Order now with Nexi';
-  nb.style.marginTop = '10px';
-  nb.style.background = '#fff'; nb.style.color = '#0071e3'; nb.style.border = '1.5px solid #0071e3';
+  if (!STRIPE_OFF) {
+    nb.style.marginTop = '10px';
+    nb.style.background = '#fff'; nb.style.color = '#0071e3'; nb.style.border = '1.5px solid #0071e3';
+  }
   sb.parentNode.insertBefore(nb, sb.nextSibling);
-  [].slice.call(sb.parentNode.querySelectorAll('p')).forEach(function (el) { if (/Secure payment with Stripe\./.test(el.textContent) && !el.children.length) el.textContent = el.textContent.replace('Stripe.', 'Stripe or Nexi.'); });
+  if (STRIPE_OFF) sb.style.display = 'none';
+  [].slice.call(sb.parentNode.querySelectorAll('p')).forEach(function (el) { if (/Secure payment with Stripe\./.test(el.textContent) && !el.children.length) el.textContent = el.textContent.replace('Stripe.', STRIPE_OFF ? 'Nexi.' : 'Stripe or Nexi.'); });
   sb.addEventListener('click', function () { if (!clicking) nx = false; }, true);
   nb.addEventListener('click', function () {
     nx = true; clicking = true; clearTimeout(timer); timer = setTimeout(function () { nx = false; }, 30000);
