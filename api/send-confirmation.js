@@ -1,6 +1,8 @@
 // Vercel serverless function — sends the HTML order confirmation (Resend) after a paid VIP Studio order.
-// Requires env vars: RESEND_API_KEY, STRIPE_SECRET_KEY (and NEXI_API_KEY for Nexi orders, NEXI_TEST=1 for the sandbox). Optional: MAIL_FROM (default order@italianprintingcompany.com).
-// Amounts, products and the customer email come from Stripe (verified paid session), never from the browser.
+// Requires env vars: RESEND_API_KEY, STRIPE_SECRET_KEY (and NEXI_API_KEY for Nexi HPP orders, NEXI_TEST=1 for the sandbox). Optional: MAIL_FROM (default order@italianprintingcompany.com).
+// Nexi "Pagamento semplice" (NEXI_ALIAS + NEXI_MAC_KEY): the page sends the parameters Nexi returned (body.nexi); the MAC is verified here
+// and the order (products, amounts, email) is read from the record saved when the payment started (see lib/nexi.js).
+// Amounts, products and the customer email come from Stripe / Nexi (verified paid session), never from the browser.
 const { ddtPdf, ddtData } = require("../lib/ddt-pdf");
 const { fatturaFromOrder } = require("../lib/fattura-order");
 const SITE = "https://www.italianprintingcompany.com";
@@ -67,13 +69,23 @@ module.exports = async (req, res) => {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const body = req.body || {};
-  const sid = String(body.session_id || "");
-  const isNexi = /^nx_[A-Za-z0-9]{1,18}$/.test(sid);
-  if (!isNexi && !/^cs_[A-Za-z0-9_]+$/.test(sid)) return res.status(400).json({ error: "Missing payment session" });
+  // Nexi "Pagamento semplice": parameters returned by Nexi (verified below with the MAC key)
+  const nx = body.nexi && typeof body.nexi === "object" ? body.nexi : null;
+  let sid = String(body.session_id || "");
+  const isNexi = !nx && /^nx_[A-Za-z0-9]{1,18}$/.test(sid);
+  if (nx) {
+    if (!/^[A-Za-z0-9]{1,30}$/.test(String(nx.codTrans || ""))) return res.status(400).json({ error: "Missing payment session" });
+    sid = "nx_" + nx.codTrans;
+  } else if (!isNexi && !/^cs_[A-Za-z0-9_]+$/.test(sid)) return res.status(400).json({ error: "Missing payment session" });
   try {
     const f = body.f && typeof body.f === "object" ? body.f : {};
     let s, li;
-    if (isNexi) {
+    if (nx) {
+      // Nexi XPay (Alias + MAC): signature checked, amount compared with the order saved when the payment started
+      const n = await require("../lib/nexi").paidOrder(nx, f);
+      if (!n) return res.status(402).json({ error: "Payment not found or not completed" });
+      s = n.s; li = n.li;
+    } else if (isNexi) {
       // Nexi XPay: read the order from Nexi and accept it only if a payment was authorized/executed
       const n = await nexiOrder(sid.slice(3));
       if (!n) return res.status(402).json({ error: "Payment not found or not completed" });
@@ -88,7 +100,7 @@ module.exports = async (req, res) => {
     if (!email) return res.status(400).json({ error: "No customer email" });
     const page = /^vip-studio[a-z0-9-]*\.html$/.test(String(body.page || "")) ? body.page : "vip-studio.html";
     const d = {
-      link: SITE + "/" + page + "?paid=1&ref=" + encodeURIComponent(s.client_reference_id || "") + "&session_id=" + sid,
+      link: SITE + "/" + page + "?paid=1&ref=" + encodeURIComponent(s.client_reference_id || "") + (nx ? "" : "&session_id=" + sid),
       ref: s.client_reference_id || (s.metadata && s.metadata.reference) || sid.slice(-8),
       email, f, total: s.amount_total,
       lines: (li.data || []).map(x => ({ name: x.description, qty: x.quantity, amount: x.amount_total }))

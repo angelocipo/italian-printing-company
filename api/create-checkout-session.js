@@ -119,18 +119,28 @@ const SITE = "https://www.italianprintingcompany.com";
 const NEXI_BASE = () => process.env.NEXI_TEST === "1" ? "https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp/api/v1" : "https://xpay.nexigroup.com/api/phoenix-0.0/psp/api/v1";
 // Nexi XPay "Pagamento semplice" (Alias + MAC key). Env vars: NEXI_ALIAS, NEXI_MAC_KEY; NEXI_TEST=1 for the int-ecommerce test environment.
 // Nexi needs a POST form, so we return { form: { action, fields } } and the page submits it.
-function nexiSimple(res, lines, ref, email, page) {
+async function nexiSimple(res, lines, ref, email, page) {
   const crypto = require("crypto");
   const total = lines.reduce((t, x) => t + x.amount * (x.quantity || 1), 0);
   const AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let rnd = ""; for (let i = 0; i < 6; i++) rnd += AL[Math.floor(Math.random() * AL.length)];
   const codTrans = (ref.replace(/[^A-Za-z0-9]/g, "").slice(0, 20) + rnd).slice(0, 30);
   const importo = String(total), divisa = "EUR";
+  // Keep the order server-side: the confirmation email is built from this record, never from the browser.
+  if (page !== "vip-studio-test.html") {
+    try {
+      await require("../lib/nexi").saveOrder(codTrans, { ref, email: email || "", page, total, lines: lines.map(x => ({ name: x.name, amount: x.amount, quantity: x.quantity || 1 })), created: Date.now() });
+    } catch (e) {
+      console.error("Nexi order not saved:", e);
+      return res.status(500).json({ error: "Could not start the Nexi payment" });
+    }
+  }
   const mac = crypto.createHash("sha1").update("codTrans=" + codTrans + "divisa=" + divisa + "importo=" + importo + process.env.NEXI_MAC_KEY).digest("hex");
   const fields = {
     alias: process.env.NEXI_ALIAS, importo, divisa, codTrans,
     url: `${SITE}/${page}?paid=1&ref=${encodeURIComponent(ref)}&provider=nexi`,
     url_back: `${SITE}/${page}?canceled=1`,
+    urlpost: `${SITE}/api/nexi-notify`,
     languageId: "ENG", mac
   };
   if (email) fields.mail = email;
