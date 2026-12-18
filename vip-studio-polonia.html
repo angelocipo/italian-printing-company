@@ -415,5 +415,6 @@ post(d).then(function(){try{localStorage.removeItem(KEY);}catch(x){}done(REF);},
 qb.addEventListener('click',function(){if(!window.ipcQuotePDF){hint.textContent='The quote PDF is loading, please try again in a moment.';return;}var l=picked();if(!l.length)l=PR;var T=money(sum(l));
 window.ipcQuotePDF({ref:mk('Q-'),url:location.href.split('?')[0],lines:l.map(function(p){return {text:p.name,amount:money(p.price)};}),subtotal:T,shippingCost:'Pick up',total:T,email:v(of,'email'),phone:v(of,'venue_phone'),shipping:PU});});
 })();</script>
+<script src="vip-nexi.js"></script>
 </body>
 </html>

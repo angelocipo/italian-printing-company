@@ -478,4 +478,5 @@ function pay(){var sf={};DFS.forEach(function(n){sf[n]=v(n);});try{localStorage.
 
 <script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-sync]'));if(v.length<2)return;var go=function(){if(v.some(function(x){return x.readyState<3;}))return;v.forEach(function(x){x.pause();x.currentTime=0;});v.forEach(function(x){var p=x.play();if(p&&p.catch)p.catch(function(){});});v.forEach(function(x){x.removeEventListener('canplay',go);});};v.forEach(function(x){x.removeAttribute('autoplay');x.pause();x.preload='auto';x.addEventListener('canplay',go);});go();})();</script>
 <script src="ipc-mail.js"></script>
+<script src="vip-nexi.js"></script>
 </body></html>
