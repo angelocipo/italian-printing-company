@@ -56,13 +56,13 @@ var L0=[o.name,o.company,o.vat?'VAT number: '+o.vat:'',o.sdi?'Codice destinatari
 var R=[o.shipping,o.guest?'Registered guest: '+o.guest:'',o.guestPhone?'Mobile: '+o.guestPhone:'',o.deadline?'Event deadline: '+o.deadline:''].filter(Boolean).join('\n');
 if(!L)L='\u2014';if(!R)R='\u2014';var l1=wrap(L,W/2-M-4,10),l2=wrap(R,W/2-M-4,10);
 txt(l1,M,y,10);txt(l2,W/2+4,y,10);y+=Math.max(l1.length,l2.length)*4.6+8;
-doc.setFillColor(245,245,247);doc.rect(M,y-5,W-2*M,8,'F');txt('Description',M+3,y,9,true,grey);txt('Amount',W-M-3,y,9,true,grey,'right');y+=9;
-o.lines.forEach(function(it){var d=wrap(it.text,W-2*M-40,10);txt(d,M+3,y,10);txt(it.amount,W-M-3,y,10,true,null,'right');y+=d.length*4.6+4;doc.setDrawColor(230,230,232);doc.line(M,y-2,W-M,y-2);y+=2;});
-y+=2;var row=function(a,b,big){txt(a,W-M-60,y,big?12:10,big,big?null:grey);txt(b,W-M-3,y,big?12:10,true,null,'right');y+=big?7:5.5;};
+var hdr=function(){doc.setFillColor(245,245,247);doc.rect(M,y-5,W-2*M,8,'F');txt('Description',M+3,y,9,true,grey);txt('Amount',W-M-3,y,9,true,grey,'right');y+=9;};var need=function(h,rh){if(y+h>282){doc.addPage();y=20;if(rh)hdr();}};hdr();
+o.lines.forEach(function(it){var d=wrap(it.text,W-2*M-40,10);need(d.length*4.6+8,true);txt(d,M+3,y,10);txt(it.amount,W-M-3,y,10,true,null,'right');y+=d.length*4.6+4;doc.setDrawColor(230,230,232);doc.line(M,y-2,W-M,y-2);y+=2;});
+need(36);y+=2;var row=function(a,b,big){txt(a,W-M-60,y,big?12:10,big,big?null:grey);txt(b,W-M-3,y,big?12:10,true,null,'right');y+=big?7:5.5;};
 row('Subtotal',o.subtotal);row('Shipping',o.shippingCost);doc.line(W-M-60,y-3,W-M,y-3);y+=1;row('Total',o.total,true);txt('VAT included',W-M-3,y-2,8,false,grey,'right');
 y+=10;var c=wrap('Prices follow the deadlines shown on '+o.url+' (Rome time). Production is authorized and starts only once payment has been received; any delay in payment delays production and delivery. The invoice is issued and sent after payment. UPS delivers during the day; a specific delivery hour can\u2019t be booked. Files: print-ready PDF at 100% final size with bleed, or a Canva editing link.',W-2*M,9);
-txt(c,M,y,9,false,grey);y+=c.length*4.2+6;
-txt('To confirm, reply to the email with this reference or order on the page:',M,y,9,true);
+need(c.length*4.2+32);txt(c,M,y,9,false,grey);y+=c.length*4.2+6;
+need(20);txt('To confirm, reply to the email with this reference or order on the page:',M,y,9,true);
 var uw=wrap(String(o.url||''),W-2*M,9);txt(uw,M,y+4.6,9,true);y+=4.6+uw.length*4.2+3;
 if(window.qrcode&&o.url){try{var S=30,qx=M,qy=y;if(qy+S+6>287){doc.addPage();qy=20;}var qr=window.qrcode(0,'M');qr.addData(String(o.url));qr.make();var n=qr.getModuleCount(),m=S/n;doc.setFillColor(29,29,31);for(var r=0;r<n;r++)for(var cc=0;cc<n;cc++)if(qr.isDark(r,cc))doc.rect(qx+cc*m,qy+r*m,m+0.02,m+0.02,'F');txt('Scan to order',qx+S/2,qy+S+4,8,false,grey,'center');}catch(e){}}
 doc.save('Quote-'+o.ref+'.pdf');}catch(e){console.error(e);}});};
